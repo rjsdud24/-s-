@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>건영의 스터디 노트</title>
+<style>
+  :root {
+    --bg: #FAF8F3;
+    --bg-grid: rgba(46, 111, 64, 0.055);
+    --surface: #FFFFFF;
+    --surface-2: #F3EFE6;
+    --border: #E5DFD3;
+    --text: #1C1E21;
+    --text-sub: #646970;
+    --accent: #2E6F40;
+    --accent-soft: #E7F3EA;
+    --pomo: #D9534F;
+    --pomo-soft: #FCECEB;
+    --warn: #D9822B;
+    --shadow: 0 2px 10px rgba(28, 30, 33, 0.05);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121517;
+      --bg-grid: rgba(82, 183, 136, 0.06);
+      --surface: #1B1F23;
+      --surface-2: #24292E;
+      --border: #2F363D;
+      --text: #EAECEF;
+      --text-sub: #9AA2AC;
+      --accent: #52B788;
+      --accent-soft: rgba(82, 183, 136, 0.14);
+      --pomo: #EF6F6C;
+      --pomo-soft: rgba(239, 111, 108, 0.15);
+      --warn: #F0A854;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+  }
+
+  .app-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 14px 14px calc(86px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+  }
+
+  /* Top Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 2px 14px;
+  }
+  .brand {
+    min-width: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand .date-sub {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+  .mini-pomo-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .mini-pomo-pill.running {
+    background: var(--pomo-soft);
+    border-color: var(--pomo);
+    color: var(--pomo);
+  }
+  .mini-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pomo);
+  }
+  .mini-pomo-pill.running .mini-dot {
+    animation: pulse 1.2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  /* Navigation Tabs */
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-sub);
+    font-family: Pretendard, sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 4px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+  .tab-btn .ico { font-size: 18px; line-height: 1; }
+  .tab-btn.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  @media (min-width: 820px) {
+    .app-shell { padding: 20px 24px 36px; }
+    .tabbar {
+      position: static;
+      margin-bottom: 18px;
+      border-top: none;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      max-width: 520px;
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      flex-direction: row;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+    }
+    .today-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text-sub);
+  }
+  .badge.green {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  /* Buttons & Inputs */
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%;
+    font-family: Pretendard, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    outline: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+  }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-family: Pretendard, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-pomo { background: var(--pomo); color: #fff; }
+  .btn-ghost { background: var(--surface-2); color: var(--text); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .btn-danger { background: var(--pomo-soft); color: var(--pomo); }
+
+  /* Goals */
+  .goal-list { display: flex; flex-direction: column; gap: 8px; }
+  .goal-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 6px 10px;
+  }
+  .goal-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .goal-input {
+    border: none !important;
+    background: transparent !important;
+    padding: 4px 2px !important;
+    font-size: 14px;
+  }
+
+  /* Todos */
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .todo-list { display: flex; flex-direction: column; gap: 8px; }
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 11px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    transition: opacity 0.15s;
+  }
+  .todo-item.done { opacity: 0.58; }
+  .todo-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--accent);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .todo-item.done .todo-check {
+    background: var(--accent);
+  }
+  .todo-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 14px;
+    word-break: break-word;
+  }
+  .todo-item.done .todo-text {
+    text-decoration: line-through;
+  }
+  .del-x {
+    background: none;
+    border: none;
+    color: var(--text-sub);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  /* Note */
+  .note-area {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  /* Weekly Planner */
+  .week-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 720px) {
+    .week-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .day-card {
+    background: var(--surface-2);
+    border-radius: 12px;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+  }
+  .day-card.is-today {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .day-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .day-textarea {
+    min-height: 64px;
+    background: var(--surface) !important;
+    font-size: 13px;
+    resize: vertical;
+  }
+
+  /* Timetable */
+  .tt-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tt-grid {
+    display: grid;
+    grid-template-columns: 38px repeat(5, minmax(56px, 1fr));
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    min-width: 320px;
+  }
+  .tt-cell {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-height: 46px;
+    padding: 3px;
+    font-size: 11px;
+    position: relative;
+    background: var(--surface);
+  }
+  .tt-head {
+    min-height: 30px;
+    background: var(--surface-2);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  .tt-time {
+    background: var(--surface-2);
+    color: var(--text-sub);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .tt-slot {
+    cursor: pointer;
+  }
+  .tt-slot:hover {
+    background: var(--surface-2);
+  }
+  .tt-block {
+    height: 100%;
+    border-radius: 6px;
+    padding: 4px 5px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 10.5px;
+    line-height: 1.25;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    word-break: break-word;
+    cursor: pointer;
+  }
+  .tt-room {
+    font-size: 9.5px;
+    opacity: 0.88;
+    font-weight: 500;
+  }
+
+  /* Pomodoro */
+  .pomo-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 8px 0;
+  }
+  .pomo-modes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mode-chip {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mode-chip.active {
+    background: var(--pomo);
+    border-color: var(--pomo);
+    color: #fff;
+  }
+  .ring-wrap {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    margin-bottom: 16px;
+  }
+  .ring-wrap svg {
+    transform: rotate(-90deg);
+    width: 220px;
+    height: 220px;
+  }
+  .ring-bg {
+    fill: none;
+    stroke: var(--surface-2);
+    stroke-width: 12;
+  }
+  .ring-fg {
+    fill: none;
+    stroke: var(--pomo);
+    stroke-width: 12;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s linear;
+  }
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .pomo-clock {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+  .pomo-status {
+    font-size: 12.5px;
+    color: var(--text-sub);
+    margin-top: 2px;
+  }
+  .pomo-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .alarm-banner {
+    display: none;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--pomo-soft);
+    border: 1px solid var(--pomo);
+    color: var(--pomo);
+    font-weight: 700;
+    margin-bottom: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .alarm-banner.show { display: flex; }
+
+  .pomo-settings {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+    text-align: left;
+  }
+  .pomo-settings label {
+    font-size: 11.5px;
+    color: var(--text-sub);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.45);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 400px;
+    background: var(--surface);
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  }
+  .modal h3 { margin: 0 0 12px; font-size: 16.5px; }
+  .field { margin-bottom: 10px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+  }
+  .color-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .c-swatch {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+  }
+  .c-swatch.sel { border-color: var(--text); transform: scale(1.08); }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1>📒 건영의 스터디 노트</h1>
+      <div class="date-sub" id="todayLabel"></div>
+    </div>
+    <button class="mini-pomo-pill" id="miniPomoBtn" type="button" title="뽀모도르 열기">
+      <span class="mini-dot"></span>
+      <span id="miniPomoText">25:00</span>
+    </button>
+  </header>
+
+  <nav class="tabbar" aria-label="메뉴">
+    <button class="tab-btn active" data-tab="today" type="button"><span class="ico">📝</span>오늘</button>
+    <button class="tab-btn" data-tab="week" type="button"><span class="ico">📅</span>주간</button>
+    <button class="tab-btn" data-tab="timetable" type="button"><span class="ico">🎓</span>시간표</button>
+    <button class="tab-btn" data-tab="pomo" type="button"><span class="ico">🍅</span>뽀모도르</button>
+  </nav>
+
+  <!-- 1. TODAY PANEL -->
+  <section class="panel active" id="panel-today">
+    <div class="today-grid">
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🎯 오늘의 핵심 목표</h2>
+            <span class="badge green">Top 3</span>
+          </div>
+          <div class="goal-list" id="goalList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">✅ 오늘 할 일</h2>
+            <span class="badge" id="todoCountBadge">0 / 0</span>
+          </div>
+          <div class="add-row">
+            <input type="text" id="newTodoInput" placeholder="할 일 추가 (예: 수학 기출 1회분)" />
+            <button class="btn btn-primary" id="addTodoBtn" type="button">추가</button>
+          </div>
+          <div class="todo-list" id="todoList"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">✍️ 빠른 필기 & 메모</h2>
+            <span class="badge" id="noteSavedBadge">자동 저장</span>
+          </div>
+          <textarea class="note-area" id="dailyNote" placeholder="공부한 내용, 암기할 공식, 오늘 떠오른 생각을 자유롭게 적어 두세요."></textarea>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">🍅 오늘 집중 기록</h2>
+            <span class="badge green" id="todayPomoBadge">0세션 · 0분</span>
+          </div>
+          <p style="margin:0; font-size:13px; color:var(--text-sub);">
+            뽀모도르 탭에서 집중 타이머를 완료하면 오늘의 집중 횟수와 시간이 자동으로 쌓여요.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. WEEKLY PANEL -->
+  <section class="panel" id="panel-week">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🚩 이번 주 큰 목표</h2>
+        <span class="badge green" id="weekRangeBadge">이번 주</span>
+      </div>
+      <input type="text" id="weekGoalInput" placeholder="이번 주에 꼭 끝내고 싶은 목표를 적어 보세요." />
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📅 주간 플래너 (월 ~ 일)</h2>
+        <span class="badge">요일별 계획</span>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. TIMETABLE PANEL -->
+  <section class="panel" id="panel-timetable">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">🎓 대학교 시간표</h2>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-ghost btn-sm" id="clearSampleBtn" type="button">비우기</button>
+          <button class="btn btn-primary btn-sm" id="addClassBtn" type="button">+ 수업</button>
+        </div>
+      </div>
+      <div class="tt-wrap">
+        <div class="tt-grid" id="ttGrid"></div>
+      </div>
+      <p style="margin:10px 0 0; font-size:12px; color:var(--text-sub);">
+        빈 칸을 누르면 수업을 추가하고, 들어있는 수업을 누르면 수정하거나 삭제할 수 있어요.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. POMODORO PANEL -->
+  <section class="panel" id="panel-pomo">
+    <div class="card">
+      <div class="alarm-banner" id="alarmBanner">
+        <span id="alarmBannerMsg">⏰ 시간이 끝났어요!</span>
+        <button class="btn btn-pomo btn-sm" id="stopAlarmBtn" type="button">확인</button>
+      </div>
+
+      <div class="pomo-box">
+        <div class="pomo-modes">
+          <button class="mode-chip active" data-mode="focus" type="button">🔥 집중</button>
+          <button class="mode-chip" data-mode="short" type="button">☕ 짧은 휴식</button>
+          <button class="mode-chip" data-mode="long" type="button">🌿 긴 휴식</button>
+        </div>
+
+        <div class="ring-wrap">
+          <svg viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+            <circle class="ring-fg" id="ringProgress" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="ring-center">
+            <div class="pomo-clock" id="pomoClock">25:00</div>
+            <div class="pomo-status" id="pomoStatusText">집중 준비 완료</div>
+          </div>
+        </div>
+
+        <div style="width:100%; max-width:340px; margin-bottom:14px;">
+          <select id="pomoTaskSelect" aria-label="집중할 할일 선택">
+            <option value="">자유 집중 (할 일 선택 안 함)</option>
+          </select>
+        </div>
+
+        <div class="pomo-controls">
+          <button class="btn btn-pomo" id="pomoToggleBtn" type="button">시작</button>
+          <button class="btn btn-ghost" id="pomoResetBtn" type="button">초기화</button>
+          <button class="btn btn-ghost" id="soundToggleBtn" type="button">🔔 소리 ON</button>
+        </div>
+
+        <div class="pomo-settings" style="max-width:360px;">
+          <div>
+            <label for="setFocusMin">집중 (분)</label>
+            <input type="number" id="setFocusMin" min="1" max="120" value="25" />
+          </div>
+          <div>
+            <label for="setShortMin">짧은 휴식 (분)</label>
+            <input type="number" id="setShortMin" min="1" max="60" value="5" />
+          </div>
+          <div>
+            <label for="setLongMin">긴 휴식 (분)</label>
+            <input type="number" id="setLongMin" min="1" max="60" value="15" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Class Edit Modal -->
+<div class="modal-backdrop" id="classModal">
+  <div class="modal">
+    <h3 id="modalTitle">수업 추가</h3>
+    <div class="field">
+      <label for="clsName">과목명</label>
+      <input type="text" id="clsName" placeholder="예: 공학수학 1" />
+    </div>
+    <div class="field">
+      <label for="clsRoom">강의실 / 메모</label>
+      <input type="text" id="clsRoom" placeholder="예: 공학관 302호" />
+    </div>
+    <div class="field" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <div>
+        <label for="clsDay">요일</label>
+        <select id="clsDay">
+          <option value="0">월요일</option>
+          <option value="1">화요일</option>
+          <option value="2">수요일</option>
+          <option value="3">목요일</option>
+          <option value="4">금요일</option>
+        </select>
+      </div>
+      <div>
+        <label for="clsPeriod">교시 (9:00~)</label>
+        <select id="clsPeriod">
+          <option value="0">1교시 (09:00)</option>
+          <option value="1">2교시 (10:00)</option>
+          <option value="2">3교시 (11:00)</option>
+          <option value="3">4교시 (12:00)</option>
+          <option value="4">5교시 (13:00)</option>
+          <option value="5">6교시 (14:00)</option>
+          <option value="6">7교시 (15:00)</option>
+          <option value="7">8교시 (16:00)</option>
+          <option value="8">9교시 (17:00)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>색상</label>
+      <div class="color-row" id="colorSwatches"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="clsDeleteBtn" type="button" style="margin-right:auto; display:none;">삭제</button>
+      <button class="btn btn-ghost" id="clsCancelBtn" type="button">취소</button>
+      <button class="btn btn-primary" id="clsSaveBtn" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DAYS_KR = ['일', '월', '화', '수', '목', '금', '토'];
+  const WEEK_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+  const COLORS = ['#2E6F40', '#2B6CB0', '#D9534F', '#D9822B', '#6B46C1', '#0D9488'];
+  const CIRC = 2 * Math.PI * 96;
+
+  function todayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatTodayLabel() {
+    const d = new Date();
+    return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${DAYS_KR[d.getDay()]})`;
+  }
+
+  // Seed initial sample data once so first screen is ready to use
+  function seedOnce() {
+    if (localStorage.getItem('init:v1')) return;
+    localStorage.setItem('init:v1', '1');
+    localStorage.setItem('goal:1', '2027 정시 가·나·다군 지원 조합 정리하기');
+    localStorage.setItem('goal:2', '자바 웹 & 스터디 루틴 감 잡기');
+    localStorage.setItem('goal:3', '');
+
+    localStorage.setItem('todo:s1', JSON.stringify({ id: 's1', text: '충북대·전남대·세종대 최종 비교하기', done: false }));
+    localStorage.setItem('todo:s2', JSON.stringify({ id: 's2', text: '12월 말 수시 이월 인원 공고 체크', done: false }));
+    localStorage.setItem('todo:s3', JSON.stringify({ id: 's3', text: '뽀모도르 25분 집중 1세션 해보기', done: false }));
+
+    localStorage.setItem('week_goal', '정시 지원 대학 최종 후보 3곳 확정 & 매일 2뽀모도르');
+    localStorage.setItem('week_day:3', '충북대·전남대 입결 비교 & 스터디 앱 만들기');
+
+    // Sample university timetable blocks
+    const samples = [
+      { id: 'c1', day: 0, period: 1, name: '공학수학', room: '공1-302', color: '#2E6F40' },
+      { id: 'c2', day: 0, period: 2, name: '공학수학', room: '공1-302', color: '#2E6F40' },
+      { id: 'c3', day: 1, period: 1, name: '자바프로그래밍', room: '전산204', color: '#2B6CB0' },
+      { id: 'c4', day: 1, period: 2, name: '자바프로그래밍', room: '전산204', color: '#2B6CB0' },
+      { id: 'c5', day: 2, period: 4, name: '일반물리학', room: '과학105', color: '#D9822B' },
+      { id: 'c6', day: 3, period: 3, name: '회로이론기초', room: '전자401', color: '#6B46C1' },
+      { id: 'c7', day: 4, period: 1, name: '영어회화', room: '인문210', color: '#0D9488' }
+    ];
+    samples.forEach(c => localStorage.setItem('class:' + c.id, JSON.stringify(c)));
+  }
+
+  seedOnce();
+
+  const TODAY = todayKey();
+  document.getElementById('todayLabel').textContent = formatTodayLabel();
+
+  // Tabs (device-local sessionStorage)
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.panel');
+  function switchTab(tabName) {
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
+    sessionStorage.setItem('active_tab', tabName);
+  }
+  tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.getElementById('miniPomoBtn').addEventListener('click', () => switchTab('pomo'));
+  const savedTab = sessionStorage.getItem('active_tab');
+  if (savedTab) switchTab(savedTab);
+
+  // 1. Goals (goal:1, goal:2, goal:3)
+  const goalListEl = document.getElementById('goalList');
+  function renderGoals() {
+    goalListEl.innerHTML = '';
+    [1, 2, 3].forEach(idx => {
+      const row = document.createElement('div');
+      row.className = 'goal-row';
+      const num = document.createElement('span');
+      num.className = 'goal-num';
+      num.textContent = idx;
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'goal-input';
+      inp.placeholder = `오늘의 목표 ${idx}`;
+      inp.value = localStorage.getItem('goal:' + idx) || '';
+      inp.addEventListener('input', () => {
+        localStorage.setItem('goal:' + idx, inp.value);
+      });
+      row.append(num, inp);
+      goalListEl.appendChild(row);
+    });
+  }
+  renderGoals();
+
+  // 2. Todos (todo:{id})
+  const todoListEl = document.getElementById('todoList');
+  const newTodoInput = document.getElementById('newTodoInput');
+  const todoCountBadge = document.getElementById('todoCountBadge');
+  const pomoTaskSelect = document.getElementById('pomoTaskSelect');
+
+  function getTodos() {
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('todo:')) {
+        try {
+          items.push(JSON.parse(localStorage.getItem(k)));
+        } catch (e) {}
+      }
+    }
+    return items.sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
+  }
+
+  function renderTodos() {
+    const items = getTodos();
+    todoListEl.innerHTML = '';
+    const doneCount = items.filter(t => t.done).length;
+    todoCountBadge.textContent = `${doneCount} / ${items.length}`;
+
+    const prevSelected = pomoTaskSelect.value;
+    pomoTaskSelect.innerHTML = '<option value="">자유 집중 (할 일 선택 안 함)</option>';
+
+    if (items.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'text-align:center; padding:16px; color:var(--text-sub); font-size:13px;';
+      empty.textContent = '할 일을 추가해 보세요!';
+      todoListEl.appendChild(empty);
+    } else {
+      items.forEach(item => {
+        if (!item.done) {
+          const opt = document.createElement('option');
+          opt.value = item.text;
+          opt.textContent = '📌 ' + item.text;
+          pomoTaskSelect.appendChild(opt);
+        }
+
+        const row = document.createElement('div');
+        row.className = 'todo-item' + (item.done ? ' done' : '');
+
+        const chk = document.createElement('button');
+        chk.type = 'button';
+        chk.className = 'todo-check';
+        chk.textContent = item.done ? '✓' : '';
+        chk.addEventListener('click', () => {
+          item.done = !item.done;
+          localStorage.setItem('todo:' + item.id, JSON.stringify(item));
+          renderTodos();
+        });
+
+        const txt = document.createElement('div');
+        txt.className = 'todo-text';
+        txt.textContent = item.text;
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'del-x';
+        del.textContent = '×';
+        del.addEventListener('click', () => {
+          localStorage.removeItem('todo:' + item.id);
+          renderTodos();
+        });
+
+        row.append(chk, txt, del);
+        todoListEl.appendChild(row);
+      });
+    }
+    if (prevSelected) pomoTaskSelect.value = prevSelected;
+  }
+
+  function addTodo() {
+    const val = newTodoInput.value.trim();
+    if (!val) return;
+    const id = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    localStorage.setItem('todo:' + id, JSON.stringify({ id, text: val, done: false }));
+    newTodoInput.value = '';
+    renderTodos();
+  }
+  document.getElementById('addTodoBtn').addEventListener('click', addTodo);
+  newTodoInput.addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
+  renderTodos();
+
+  // 3. Daily Note (note:{date})
+  const dailyNoteEl = document.getElementById('dailyNote');
+  const noteSavedBadge = document.getElementById('noteSavedBadge');
+  dailyNoteEl.value = localStorage.getItem('note:' + TODAY) || '';
+  dailyNoteEl.addEventListener('input', () => {
+    localStorage.setItem('note:' + TODAY, dailyNoteEl.value);
+    noteSavedBadge.textContent = '저장됨';
+  });
+
+  // 4. Weekly Planner (week_goal, week_day:{0..6})
+  const weekGoalInput = document.getElementById('weekGoalInput');
+  weekGoalInput.value = localStorage.getItem('week_goal') || '';
+  weekGoalInput.addEventListener('input', () => {
+    localStorage.setItem('week_goal', weekGoalInput.value);
+  });
+
+  const weekGrid = document.getElementById('weekGrid');
+  function renderWeekly() {
+    weekGrid.innerHTML = '';
+    const todayIdx = (new Date().getDay() + 6) % 7; // Mon=0..Sun=6
+    WEEK_DAYS.forEach((dName, idx) => {
+      const box = document.createElement('div');
+      box.className = 'day-card' + (idx === todayIdx ? ' is-today' : '');
+      const head = document.createElement('div');
+      head.className = 'day-head';
+      head.innerHTML = `<span>${dName}요일</span>` + (idx === todayIdx ? '<span class="badge green">오늘</span>' : '');
+      const ta = document.createElement('textarea');
+      ta.className = 'day-textarea';
+      ta.placeholder = `${dName}요일 핵심 일정·공부`;
+      ta.value = localStorage.getItem('week_day:' + idx) || '';
+      ta.addEventListener('input', () => {
+        localStorage.setItem('week_day:' + idx, ta.value);
+      });
+      box.append(head, ta);
+      weekGrid.appendChild(box);
+    });
+  }
+  renderWeekly();
+
+  // 5. Timetable (class:{id})
+  const ttGrid = document.getElementById('ttGrid');
+  const classModal = document.getElementById('classModal');
+  const clsName = document.getElementById('clsName');
+  const clsRoom = document.getElementById('clsRoom');
+  const clsDay = document.getElementById('clsDay');
+  const clsPeriod = document.getElementById('clsPeriod');
+  const clsDeleteBtn = document.getElementById('clsDeleteBtn');
+  const colorSwatches = document.getElementById('colorSwatches');
+  let editingClassId = null;
+  let selectedColor = COLORS[0];
+
+  function renderSwatches() {
+    colorSwatches.innerHTML = '';
+    COLORS.forEach(c => {
+      const s = document.createElement('button');
+      s.type = 'button';
+      s.className = 'c-swatch' + (c === selectedColor ? ' sel' : '');
+      s.style.background = c;
+      s.addEventListener('click', () => {
+        selectedColor = c;
+        renderSwatches();
+      });
+      colorSwatches.appendChild(s);
+    });
+  }
+
+  function getClasses() {
+    const arr = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('class:')) {
+        try { arr.push(JSON.parse(localStorage.getItem(k))); } catch (e) {}
+      }
+    }
+    return arr;
+  }
+
+  function openClassModal(opts) {
+    editingClassId = opts.id || null;
+    document.getElementById('modalTitle').textContent = editingClassId ? '수업 수정' : '수업 추가';
+    clsName.value = opts.name || '';
+    clsRoom.value = opts.room || '';
+    clsDay.value = String(opts.day ?? 0);
+    clsPeriod.value = String(opts.period ?? 0);
+    selectedColor = opts.color || COLORS[0];
+    clsDeleteBtn.style.display = editingClassId ? 'inline-flex' : 'none';
+    renderSwatches();
+    classModal.classList.add('open');
+  }
+
+  function renderTimetable() {
+    const classes = getClasses();
+    ttGrid.innerHTML = '';
+    const corner = document.createElement('div');
+    corner.className = 'tt-cell tt-head';
+    corner.textContent = '교시';
+    ttGrid.appendChild(corner);
+
+    ['월', '화', '수', '목', '금'].forEach(d => {
+      const h = document.createElement('div');
+      h.className = 'tt-cell tt-head';
+      h.textContent = d;
+      ttGrid.appendChild(h);
+    });
+
+    for (let p = 0; p < 9; p++) {
+      const t = document.createElement('div');
+      t.className = 'tt-cell tt-time';
+      t.innerHTML = `<div>${p + 1}</div><div style="font-size:9px">${p + 9}:00</div>`;
+      ttGrid.appendChild(t);
+
+      for (let d = 0; d < 5; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'tt-cell tt-slot';
+        const match = classes.find(c => Number(c.day) === d && Number(c.period) === p);
+        if (match) {
+          const blk = document.createElement('div');
+          blk.className = 'tt-block';
+          blk.style.background = match.color || COLORS[0];
+          blk.innerHTML = `<span>${match.name}</span>` + (match.room ? `<span class="tt-room">${match.room}</span>` : '');
+          blk.addEventListener('click', e => {
+            e.stopPropagation();
+            openClassModal(match);
+          });
+          cell.appendChild(blk);
+        } else {
+          cell.addEventListener('click', () => openClassModal({ day: d, period: p }));
+        }
+        ttGrid.appendChild(cell);
+      }
+    }
+  }
+
+  document.getElementById('addClassBtn').addEventListener('click', () => openClassModal({ day: 0, period: 0 }));
+  document.getElementById('clsCancelBtn').addEventListener('click', () => classModal.classList.remove('open'));
+  document.getElementById('clsSaveBtn').addEventListener('click', () => {
+    const name = clsName.value.trim();
+    if (!name) return;
+    const id = editingClassId || ('c' + Date.now().toString(36));
+    const obj = {
+      id,
+      name,
+      room: clsRoom.value.trim(),
+      day: Number(clsDay.value),
+      period: Number(clsPeriod.value),
+      color: selectedColor
+    };
+    localStorage.setItem('class:' + id, JSON.stringify(obj));
+    classModal.classList.remove('open');
+    renderTimetable();
+  });
+  clsDeleteBtn.addEventListener('click', () => {
+    if (editingClassId) {
+      localStorage.removeItem('class:' + editingClassId);
+      classModal.classList.remove('open');
+      renderTimetable();
+    }
+  });
+  document.getElementById('clearSampleBtn').addEventListener('click', () => {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('class:')) keys.push(k);
+    }
+    keys.forEach(k => localStorage.removeItem(k));
+    renderTimetable();
+  });
+  renderTimetable();
+
+  // 6. Pomodoro Timer & Alarm
+  const pomoClock = document.getElementById('pomoClock');
+  const pomoStatusText = document.getElementById('pomoStatusText');
+  const pomoToggleBtn = document.getElementById('pomoToggleBtn');
+  const pomoResetBtn = document.getElementById('pomoResetBtn');
+  const soundToggleBtn = document.getElementById('soundToggleBtn');
+  const ringProgress = document.getElementById('ringProgress');
+  const miniPomoBtn = document.getElementById('miniPomoBtn');
+  const miniPomoText = document.getElementById('miniPomoText');
+  const alarmBanner = document.getElementById('alarmBanner');
+  const alarmBannerMsg = document.getElementById('alarmBannerMsg');
+  const setFocusMin = document.getElementById('setFocusMin');
+  const setShortMin = document.getElementById('setShortMin');
+  const setLongMin = document.getElementById('setLongMin');
+  const todayPomoBadge = document.getElementById('todayPomoBadge');
+
+  let settings = { focus: 25, short: 5, long: 15, sound: true };
+  try {
+    const savedSet = localStorage.getItem('pomo_settings');
+    if (savedSet) settings = { ...settings, ...JSON.parse(savedSet) };
+  } catch (e) {}
+
+  setFocusMin.value = settings.focus;
+  setShortMin.value = settings.short;
+  setLongMin.value = settings.long;
+  soundToggleBtn.textContent = settings.sound ? '🔔 소리 ON' : '🔕 소리 OFF';
+
+  function updatePomoLogUI() {
+    let log = { count: 0, minutes: 0 };
+    try {
+      const raw = localStorage.getItem('pomo_log:' + TODAY);
+      if (raw) log = JSON.parse(raw);
+    } catch (e) {}
+    todayPomoBadge.textContent = `${log.count}세션 · ${log.minutes}분`;
+  }
+  updatePomoLogUI();
+
+  let currentMode = 'focus';
+  let totalSec = settings.focus * 60;
+  let remainSec = totalSec;
+  let timerId = null;
+  let alarmInterval = null;
+
+  function formatSec(s) {
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function renderClock() {
+    const str = formatSec(remainSec);
+    pomoClock.textContent = str;
+    miniPomoText.textContent = str;
+    const ratio = totalSec > 0 ? remainSec / totalSec : 1;
+    ringProgress.style.strokeDashoffset = String(CIRC * (1 - ratio));
+    miniPomoBtn.classList.toggle('running', timerId !== null);
+  }
+
+  function playChime() {
+    if (!settings.sound) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.14);
+        gain.gain.setValueAtTime(0.001, now + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.14);
+        osc.stop(now + i * 0.14 + 0.5);
+      });
+    } catch (e) {}
+  }
+
+  function stopAlarm() {
+    alarmBanner.classList.remove('show');
+    if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+  }
+  document.getElementById('stopAlarmBtn').addEventListener('click', stopAlarm);
+
+  function onTimerFinish() {
+    clearInterval(timerId);
+    timerId = null;
+    pomoToggleBtn.textContent = '시작';
+    if (currentMode === 'focus') {
+      let log = { count: 0, minutes: 0 };
+      try {
+        const raw = localStorage.getItem('pomo_log:' + TODAY);
+        if (raw) log = JSON.parse(raw);
+      } catch (e) {}
+      log.count += 1;
+      log.minutes += Number(settings.focus);
+      localStorage.setItem('pomo_log:' + TODAY, JSON.stringify(log));
+      updatePomoLogUI();
+      alarmBannerMsg.textContent = '🍅 집중 완료! 잠깐 쉬어 갈까요?';
+      pomoStatusText.textContent = '집중 세션 완료!';
+    } else {
+      alarmBannerMsg.textContent = '⏰ 휴식 끝! 다시 집중 시작할 시간이에요.';
+      pomoStatusText.textContent = '휴식 완료!';
+    }
+    alarmBanner.classList.add('show');
+    playChime();
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+    alarmInterval = setInterval(playChime, 4000);
+    renderClock();
+  }
+
+  function setMode(mode) {
+    stopAlarm();
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    currentMode = mode;
+    document.querySelectorAll('.mode-chip').forEach(c => c.classList.toggle('active', c.dataset.mode === mode));
+    totalSec = Number(settings[mode]) * 60;
+    remainSec = totalSec;
+    pomoToggleBtn.textContent = '시작';
+    pomoStatusText.textContent = mode === 'focus' ? '집중 준비 완료' : '휴식 준비 완료';
+    renderClock();
+  }
+
+  document.querySelectorAll('.mode-chip').forEach(c => c.addEventListener('click', () => setMode(c.dataset.mode)));
+
+  pomoToggleBtn.addEventListener('click', () => {
+    stopAlarm();
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+      pomoToggleBtn.textContent = '계속';
+      pomoStatusText.textContent = '일시정지';
+      renderClock();
+    } else {
+      pomoToggleBtn.textContent = '일시정지';
+      const taskLabel = pomoTaskSelect.value ? `집중 중: ${pomoTaskSelect.value}` : (currentMode === 'focus' ? '열심히 집중 중!' : '편하게 쉬는 중');
+      pomoStatusText.textContent = taskLabel;
+      timerId = setInterval(() => {
+        if (remainSec > 0) {
+          remainSec -= 1;
+          renderClock();
+        }
+        if (remainSec <= 0) onTimerFinish();
+      }, 1000);
+      renderClock();
+    }
+  });
+
+  pomoResetBtn.addEventListener('click', () => setMode(currentMode));
+
+  soundToggleBtn.addEventListener('click', () => {
+    settings.sound = !settings.sound;
+    soundToggleBtn.textContent = settings.sound ? '🔔 소리 ON' : '🔕 소리 OFF';
+    localStorage.setItem('pomo_settings', JSON.stringify(settings));
+    if (settings.sound) playChime();
+  });
+
+  [setFocusMin, setShortMin, setLongMin].forEach(inp => {
+    inp.addEventListener('change', () => {
+      settings.focus = Math.max(1, Math.min(120, Number(setFocusMin.value) || 25));
+      settings.short = Math.max(1, Math.min(60, Number(setShortMin.value) || 5));
+      settings.long = Math.max(1, Math.min(60, Number(setLongMin.value) || 15));
+      localStorage.setItem('pomo_settings', JSON.stringify(settings));
+      if (!timerId) setMode(currentMode);
+    });
+  });
+
+  renderClock();
+})();
+</script>
+</body>
+</html>
