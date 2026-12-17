@@ -785,11 +785,11 @@
     <h3 id="modalTitle">수업 추가</h3>
     <div class="field">
       <label for="clsName">과목명</label>
-      <input type="text" id="clsName" placeholder="예: 공학수학 1" />
+      <input type="text" id="clsName" placeholder="예: 과목 이름" />
     </div>
     <div class="field">
       <label for="clsRoom">강의실 / 메모</label>
-      <input type="text" id="clsRoom" placeholder="예: 공학관 302호" />
+      <input type="text" id="clsRoom" placeholder="예: 강의실" />
     </div>
     <div class="field" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
       <div>
@@ -849,35 +849,22 @@
     return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${DAYS_KR[d.getDay()]})`;
   }
 
-  // Seed initial sample data once so first screen is ready to use
-  function seedOnce() {
-    if (localStorage.getItem('init:v1')) return;
-    localStorage.setItem('init:v1', '1');
-    localStorage.setItem('goal:1', '2027 정시 가·나·다군 지원 조합 정리하기');
-    localStorage.setItem('goal:2', '자바 웹 & 스터디 루틴 감 잡기');
-    localStorage.setItem('goal:3', '');
-
-    localStorage.setItem('todo:s1', JSON.stringify({ id: 's1', text: '충북대·전남대·세종대 최종 비교하기', done: false }));
-    localStorage.setItem('todo:s2', JSON.stringify({ id: 's2', text: '12월 말 수시 이월 인원 공고 체크', done: false }));
-    localStorage.setItem('todo:s3', JSON.stringify({ id: 's3', text: '뽀모도르 25분 집중 1세션 해보기', done: false }));
-
-    localStorage.setItem('week_goal', '정시 지원 대학 최종 후보 3곳 확정 & 매일 2뽀모도르');
-    localStorage.setItem('week_day:3', '충북대·전남대 입결 비교 & 스터디 앱 만들기');
-
-    // Sample university timetable blocks
-    const samples = [
-      { id: 'c1', day: 0, period: 1, name: '공학수학', room: '공1-302', color: '#2E6F40' },
-      { id: 'c2', day: 0, period: 2, name: '공학수학', room: '공1-302', color: '#2E6F40' },
-      { id: 'c3', day: 1, period: 1, name: '자바프로그래밍', room: '전산204', color: '#2B6CB0' },
-      { id: 'c4', day: 1, period: 2, name: '자바프로그래밍', room: '전산204', color: '#2B6CB0' },
-      { id: 'c5', day: 2, period: 4, name: '일반물리학', room: '과학105', color: '#D9822B' },
-      { id: 'c6', day: 3, period: 3, name: '회로이론기초', room: '전자401', color: '#6B46C1' },
-      { id: 'c7', day: 4, period: 1, name: '영어회화', room: '인문210', color: '#0D9488' }
-    ];
-    samples.forEach(c => localStorage.setItem('class:' + c.id, JSON.stringify(c)));
+  // 빈 상태로 시작: 예시 문구를 채우지 않고, 이전 버전이 넣어둔 예시 값만 지운다.
+  function startBlank() {
+    if (localStorage.getItem('init:v2')) return;
+    if (localStorage.getItem('init:v1')) {
+      [
+        'goal:1', 'goal:2', 'goal:3',
+        'todo:s1', 'todo:s2', 'todo:s3',
+        'week_goal', 'week_day:3',
+        'class:c1', 'class:c2', 'class:c3', 'class:c4', 'class:c5', 'class:c6', 'class:c7'
+      ].forEach(k => localStorage.removeItem(k));
+      localStorage.removeItem('init:v1');
+    }
+    localStorage.setItem('init:v2', '1');
   }
 
-  seedOnce();
+  startBlank();
 
   const TODAY = todayKey();
   document.getElementById('todayLabel').textContent = formatTodayLabel();
