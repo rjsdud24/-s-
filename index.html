@@ -6,6 +6,7 @@
 <title>건영의 스터디 노트</title>
 <style>
   :root {
+    color-scheme: light;
     --bg: #FAF8F3;
     --bg-grid: rgba(46, 111, 64, 0.055);
     --surface: #FFFFFF;
@@ -23,6 +24,7 @@
   }
   @media (prefers-color-scheme: dark) {
     :root {
+      color-scheme: dark;
       --bg: #121517;
       --bg-grid: rgba(82, 183, 136, 0.06);
       --surface: #1B1F23;
@@ -133,8 +135,8 @@
     background: var(--surface);
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    grid-template-columns: repeat(5, 1fr);
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
   }
   .tab-btn {
@@ -144,18 +146,24 @@
     font-family: Pretendard, sans-serif;
     font-size: 11.5px;
     font-weight: 600;
-    padding: 6px 4px;
+    padding: 6px 2px;
     border-radius: 12px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 3px;
     cursor: pointer;
+    min-width: 0;
+    white-space: nowrap;
   }
   .tab-btn .ico { font-size: 18px; line-height: 1; }
   .tab-btn.active {
     color: var(--accent);
     background: var(--accent-soft);
+  }
+  @media (max-width: 380px) {
+    .tab-btn { font-size: 10.5px; padding: 6px 1px; }
+    .tab-btn .ico { font-size: 17px; }
   }
 
   /* Panels */
@@ -171,7 +179,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 6px;
-      max-width: 520px;
+      max-width: 620px;
       box-shadow: var(--shadow);
     }
     .tab-btn {
@@ -228,7 +236,7 @@
   }
 
   /* Buttons & Inputs */
-  input[type="text"], input[type="number"], textarea, select {
+  input[type="text"], input[type="number"], input[type="date"], textarea, select {
     width: 100%;
     font-family: Pretendard, sans-serif;
     font-size: 14px;
@@ -567,6 +575,227 @@
     margin-bottom: 4px;
   }
 
+  [hidden] { display: none !important; }
+
+  /* Date navigation (Today tab) */
+  .date-nav-card {
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+  .date-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .date-nav input[type="date"] {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    text-align: center;
+    font-weight: 700;
+    padding: 8px 6px;
+  }
+  .date-step {
+    padding: 8px 12px;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  #goTodayBtn {
+    min-height: 40px;
+  }
+  .date-nav-sub {
+    margin-top: 6px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  /* Records archive (📚 기록) */
+  .record-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .record-tool-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .record-tool-btns .btn {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .record-status {
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--accent);
+  }
+  .record-status.err {
+    color: var(--pomo);
+  }
+  .import-confirm {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    line-height: 1.55;
+  }
+  .import-confirm-actions {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .record-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .record-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .record-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .record-date {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .record-open-btn {
+    margin-left: auto;
+  }
+  .record-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .badge.pomo {
+    background: var(--pomo-soft);
+    color: var(--pomo);
+  }
+  .record-section {
+    margin-top: 10px;
+  }
+  .record-section-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 5px;
+  }
+  .rec-progress {
+    display: block;
+    flex: 1;
+    min-width: 50px;
+    max-width: 120px;
+    height: 5px;
+    background: var(--surface-2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .rec-progress > i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 99px;
+  }
+  .rec-goals {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rec-goal {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    font-size: 13.5px;
+  }
+  .rec-goal-num {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .rec-goal-text {
+    min-width: 0;
+    word-break: break-word;
+  }
+  .rec-todos {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rec-todo {
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+    font-size: 13.5px;
+  }
+  .rec-mark {
+    flex-shrink: 0;
+    width: 14px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .rec-todo:not(.done) .rec-mark {
+    color: var(--text-sub);
+  }
+  .rec-todo-text {
+    min-width: 0;
+    word-break: break-word;
+  }
+  .rec-todo.done .rec-todo-text {
+    color: var(--text-sub);
+    text-decoration: line-through;
+  }
+  .rec-note {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13.5px;
+    line-height: 1.6;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .hl {
+    background: #FFE58A;
+    color: #1C1E21;
+    border-radius: 3px;
+    padding: 0 1px;
+  }
+  .record-empty {
+    text-align: center;
+    white-space: pre-line;
+    color: var(--text-sub);
+    font-size: 13.5px;
+    line-height: 1.7;
+    padding: 36px 16px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+  }
+
   /* Modal */
   .modal-backdrop {
     display: none;
@@ -635,15 +864,25 @@
     <button class="tab-btn" data-tab="week" type="button"><span class="ico">📅</span>주간</button>
     <button class="tab-btn" data-tab="timetable" type="button"><span class="ico">🎓</span>시간표</button>
     <button class="tab-btn" data-tab="pomo" type="button"><span class="ico">🍅</span>뽀모도르</button>
+    <button class="tab-btn" data-tab="records" type="button"><span class="ico">📚</span>기록</button>
   </nav>
 
   <!-- 1. TODAY PANEL -->
   <section class="panel active" id="panel-today">
+    <div class="card date-nav-card">
+      <div class="date-nav">
+        <button class="btn btn-ghost date-step" id="prevDateBtn" type="button" aria-label="이전 날짜">‹</button>
+        <input type="date" id="datePicker" aria-label="날짜 선택" />
+        <button class="btn btn-ghost date-step" id="nextDateBtn" type="button" aria-label="다음 날짜">›</button>
+        <button class="btn btn-ghost btn-sm" id="goTodayBtn" type="button">오늘</button>
+      </div>
+      <div class="date-nav-sub" id="dateNavSub">오늘의 플래너</div>
+    </div>
     <div class="today-grid">
       <div>
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">🎯 오늘의 핵심 목표</h2>
+            <h2 class="card-title" id="goalCardTitle">🎯 오늘의 핵심 목표</h2>
             <span class="badge green">Top 3</span>
           </div>
           <div class="goal-list" id="goalList"></div>
@@ -651,7 +890,7 @@
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">✅ 오늘 할 일</h2>
+            <h2 class="card-title" id="todoCardTitle">✅ 오늘 할 일</h2>
             <span class="badge" id="todoCountBadge">0 / 0</span>
           </div>
           <div class="add-row">
@@ -665,7 +904,7 @@
       <div>
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">✍️ 빠른 필기 & 메모</h2>
+            <h2 class="card-title" id="noteCardTitle">✍️ 빠른 필기 & 메모</h2>
             <span class="badge" id="noteSavedBadge">자동 저장</span>
           </div>
           <textarea class="note-area" id="dailyNote" placeholder="공부한 내용, 암기할 공식, 오늘 떠오른 생각을 자유롭게 적어 두세요."></textarea>
@@ -673,10 +912,10 @@
 
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">🍅 오늘 집중 기록</h2>
+            <h2 class="card-title" id="pomoCardTitle">🍅 오늘 집중 기록</h2>
             <span class="badge green" id="todayPomoBadge">0세션 · 0분</span>
           </div>
-          <p style="margin:0; font-size:13px; color:var(--text-sub);">
+          <p id="pomoHint" style="margin:0; font-size:13px; color:var(--text-sub);">
             뽀모도르 탭에서 집중 타이머를 완료하면 오늘의 집중 횟수와 시간이 자동으로 쌓여요.
           </p>
         </div>
@@ -777,6 +1016,34 @@
       </div>
     </div>
   </section>
+
+  <!-- 5. RECORDS PANEL -->
+  <section class="panel" id="panel-records">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">📚 하루하루 기록 모아보기</h2>
+        <span class="badge green" id="recordCountBadge">0일</span>
+      </div>
+      <div class="record-tools">
+        <input type="text" id="recordSearchInput" placeholder="🔍 목표·할 일·메모 검색" />
+        <div class="record-tool-btns">
+          <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">⬇️ 내보내기</button>
+          <button class="btn btn-ghost btn-sm" id="importBtn" type="button">⬆️ 가져오기</button>
+          <button class="btn btn-ghost btn-sm" id="copyTextBtn" type="button">📋 텍스트 복사</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+        </div>
+      </div>
+      <div class="record-status" id="recordStatus" hidden></div>
+      <div class="import-confirm" id="importConfirm" hidden>
+        <span id="importConfirmMsg"></span>
+        <div class="import-confirm-actions">
+          <button class="btn btn-ghost btn-sm" id="importConfirmNo" type="button">취소</button>
+          <button class="btn btn-primary btn-sm" id="importConfirmYes" type="button">가져오기</button>
+        </div>
+      </div>
+    </div>
+    <div class="record-list" id="recordList"></div>
+  </section>
 </div>
 
 <!-- Class Edit Modal -->
@@ -835,19 +1102,43 @@
   const WEEK_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
   const COLORS = ['#2E6F40', '#2B6CB0', '#D9534F', '#D9822B', '#6B46C1', '#0D9488'];
   const CIRC = 2 * Math.PI * 96;
+  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  function pad2(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function toDateKey(d) {
+    return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+  }
 
   function todayKey() {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return toDateKey(new Date());
   }
 
-  function formatTodayLabel() {
-    const d = new Date();
+  function parseDateKey(key) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key));
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function formatDateKR(key) {
+    const d = parseDateKey(key);
+    if (!d) return String(key);
     return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${DAYS_KR[d.getDay()]})`;
   }
+
+  function shiftDateKey(key, delta) {
+    const d = parseDateKey(key);
+    if (!d) return key;
+    d.setDate(d.getDate() + delta);
+    return toDateKey(d);
+  }
+
+  function goalKey(date, n) { return `goal:${date}:${n}`; }
+  function todoKey(date, id) { return `todo:${date}:${id}`; }
+  function noteKey(date) { return `note:${date}`; }
+  function pomoLogKey(date) { return `pomo_log:${date}`; }
 
   // 빈 상태로 시작: 예시 문구를 채우지 않고, 이전 버전이 넣어둔 예시 값만 지운다.
   function startBlank() {
@@ -864,10 +1155,44 @@
     localStorage.setItem('init:v2', '1');
   }
 
-  startBlank();
+  // 예전 버전의 날짜 없는 goal:1..3 / todo:{id} 기록을 오늘 날짜 키로 한 번만 옮긴다.
+  function migrateLegacyRecords() {
+    if (localStorage.getItem('migrate:dated:v1')) return;
+    [1, 2, 3].forEach(n => {
+      const oldKey = 'goal:' + n;
+      const val = localStorage.getItem(oldKey);
+      if (val === null) return;
+      if (val.trim() !== '' && localStorage.getItem(goalKey(TODAY, n)) === null) {
+        localStorage.setItem(goalKey(TODAY, n), val);
+      }
+      localStorage.removeItem(oldKey);
+    });
+    const legacyTodoKeys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('todo:')) continue;
+      const rest = k.slice('todo:'.length);
+      if (rest.includes(':')) continue; // 날짜별 새 키(todo:YYYY-MM-DD:id)는 건드리지 않는다
+      legacyTodoKeys.push(k);
+    }
+    legacyTodoKeys.forEach(k => {
+      const id = k.slice('todo:'.length);
+      const raw = localStorage.getItem(k);
+      if (raw !== null && localStorage.getItem(todoKey(TODAY, id)) === null) {
+        localStorage.setItem(todoKey(TODAY, id), raw);
+      }
+      localStorage.removeItem(k);
+    });
+    localStorage.setItem('migrate:dated:v1', '1');
+  }
 
   const TODAY = todayKey();
-  document.getElementById('todayLabel').textContent = formatTodayLabel();
+  let viewDate = TODAY;
+
+  startBlank();
+  migrateLegacyRecords();
+
+  document.getElementById('todayLabel').textContent = formatDateKR(TODAY);
 
   // Tabs (device-local sessionStorage)
   const tabBtns = document.querySelectorAll('.tab-btn');
@@ -876,16 +1201,40 @@
     tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
     panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + tabName));
     sessionStorage.setItem('active_tab', tabName);
+    if (tabName === 'records') renderRecords();
   }
   tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   document.getElementById('miniPomoBtn').addEventListener('click', () => switchTab('pomo'));
-  const savedTab = sessionStorage.getItem('active_tab');
-  if (savedTab) switchTab(savedTab);
 
-  // 1. Goals (goal:1, goal:2, goal:3)
+  // 0. Date navigation in Today tab
+  const datePicker = document.getElementById('datePicker');
+  const prevDateBtn = document.getElementById('prevDateBtn');
+  const nextDateBtn = document.getElementById('nextDateBtn');
+  const goTodayBtn = document.getElementById('goTodayBtn');
+  const dateNavSub = document.getElementById('dateNavSub');
+  const goalCardTitle = document.getElementById('goalCardTitle');
+  const todoCardTitle = document.getElementById('todoCardTitle');
+  const noteCardTitle = document.getElementById('noteCardTitle');
+  const pomoCardTitle = document.getElementById('pomoCardTitle');
+  const pomoHint = document.getElementById('pomoHint');
+
+  prevDateBtn.addEventListener('click', () => { viewDate = shiftDateKey(viewDate, -1); renderDay(); });
+  nextDateBtn.addEventListener('click', () => { viewDate = shiftDateKey(viewDate, 1); renderDay(); });
+  datePicker.addEventListener('change', () => {
+    if (DATE_RE.test(datePicker.value) && parseDateKey(datePicker.value)) {
+      viewDate = datePicker.value;
+      renderDay();
+    } else {
+      datePicker.value = viewDate;
+    }
+  });
+  goTodayBtn.addEventListener('click', () => { viewDate = TODAY; renderDay(); });
+
+  // 1. Goals (goal:{date}:1..3)
   const goalListEl = document.getElementById('goalList');
   function renderGoals() {
     goalListEl.innerHTML = '';
+    const isToday = viewDate === TODAY;
     [1, 2, 3].forEach(idx => {
       const row = document.createElement('div');
       row.className = 'goal-row';
@@ -895,59 +1244,64 @@
       const inp = document.createElement('input');
       inp.type = 'text';
       inp.className = 'goal-input';
-      inp.placeholder = `오늘의 목표 ${idx}`;
-      inp.value = localStorage.getItem('goal:' + idx) || '';
+      inp.placeholder = isToday ? `오늘의 목표 ${idx}` : `핵심 목표 ${idx}`;
+      inp.value = localStorage.getItem(goalKey(viewDate, idx)) || '';
       inp.addEventListener('input', () => {
-        localStorage.setItem('goal:' + idx, inp.value);
+        localStorage.setItem(goalKey(viewDate, idx), inp.value);
       });
       row.append(num, inp);
       goalListEl.appendChild(row);
     });
   }
-  renderGoals();
 
-  // 2. Todos (todo:{id})
+  // 2. Todos (todo:{date}:{id})
   const todoListEl = document.getElementById('todoList');
   const newTodoInput = document.getElementById('newTodoInput');
   const todoCountBadge = document.getElementById('todoCountBadge');
   const pomoTaskSelect = document.getElementById('pomoTaskSelect');
 
-  function getTodos() {
+  function getTodos(date) {
     const items = [];
+    const prefix = `todo:${date}:`;
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('todo:')) {
+      if (k && k.startsWith(prefix)) {
         try {
-          items.push(JSON.parse(localStorage.getItem(k)));
+          const item = JSON.parse(localStorage.getItem(k));
+          if (item && typeof item.text === 'string') items.push(item);
         } catch (e) {}
       }
     }
     return items.sort((a, b) => (a.done === b.done ? 0 : a.done ? 1 : -1));
   }
 
+  function renderPomoTaskOptions() {
+    const prevSelected = pomoTaskSelect.value;
+    pomoTaskSelect.innerHTML = '<option value="">자유 집중 (할 일 선택 안 함)</option>';
+    getTodos(TODAY).forEach(item => {
+      if (!item.done) {
+        const opt = document.createElement('option');
+        opt.value = item.text;
+        opt.textContent = '📌 ' + item.text;
+        pomoTaskSelect.appendChild(opt);
+      }
+    });
+    if (prevSelected) pomoTaskSelect.value = prevSelected;
+  }
+
   function renderTodos() {
-    const items = getTodos();
+    const items = getTodos(viewDate);
     todoListEl.innerHTML = '';
     const doneCount = items.filter(t => t.done).length;
     todoCountBadge.textContent = `${doneCount} / ${items.length}`;
 
-    const prevSelected = pomoTaskSelect.value;
-    pomoTaskSelect.innerHTML = '<option value="">자유 집중 (할 일 선택 안 함)</option>';
-
     if (items.length === 0) {
       const empty = document.createElement('div');
       empty.style.cssText = 'text-align:center; padding:16px; color:var(--text-sub); font-size:13px;';
-      empty.textContent = '할 일을 추가해 보세요!';
+      empty.textContent = viewDate === TODAY ? '할 일을 추가해 보세요!' : '이 날짜에 적어 둔 할 일이 없어요.';
       todoListEl.appendChild(empty);
     } else {
       items.forEach(item => {
-        if (!item.done) {
-          const opt = document.createElement('option');
-          opt.value = item.text;
-          opt.textContent = '📌 ' + item.text;
-          pomoTaskSelect.appendChild(opt);
-        }
-
         const row = document.createElement('div');
         row.className = 'todo-item' + (item.done ? ' done' : '');
 
@@ -955,9 +1309,10 @@
         chk.type = 'button';
         chk.className = 'todo-check';
         chk.textContent = item.done ? '✓' : '';
+        chk.setAttribute('aria-label', item.done ? '완료 해제' : '완료 표시');
         chk.addEventListener('click', () => {
           item.done = !item.done;
-          localStorage.setItem('todo:' + item.id, JSON.stringify(item));
+          localStorage.setItem(todoKey(viewDate, item.id), JSON.stringify(item));
           renderTodos();
         });
 
@@ -969,8 +1324,9 @@
         del.type = 'button';
         del.className = 'del-x';
         del.textContent = '×';
+        del.setAttribute('aria-label', '할 일 삭제');
         del.addEventListener('click', () => {
-          localStorage.removeItem('todo:' + item.id);
+          localStorage.removeItem(todoKey(viewDate, item.id));
           renderTodos();
         });
 
@@ -978,27 +1334,29 @@
         todoListEl.appendChild(row);
       });
     }
-    if (prevSelected) pomoTaskSelect.value = prevSelected;
+    renderPomoTaskOptions();
   }
 
   function addTodo() {
     const val = newTodoInput.value.trim();
     if (!val) return;
     const id = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
-    localStorage.setItem('todo:' + id, JSON.stringify({ id, text: val, done: false }));
+    localStorage.setItem(todoKey(viewDate, id), JSON.stringify({ id, text: val, done: false }));
     newTodoInput.value = '';
     renderTodos();
   }
   document.getElementById('addTodoBtn').addEventListener('click', addTodo);
   newTodoInput.addEventListener('keydown', e => { if (e.key === 'Enter') addTodo(); });
-  renderTodos();
 
   // 3. Daily Note (note:{date})
   const dailyNoteEl = document.getElementById('dailyNote');
   const noteSavedBadge = document.getElementById('noteSavedBadge');
-  dailyNoteEl.value = localStorage.getItem('note:' + TODAY) || '';
+  function renderNote() {
+    dailyNoteEl.value = localStorage.getItem(noteKey(viewDate)) || '';
+    noteSavedBadge.textContent = '자동 저장';
+  }
   dailyNoteEl.addEventListener('input', () => {
-    localStorage.setItem('note:' + TODAY, dailyNoteEl.value);
+    localStorage.setItem(noteKey(viewDate), dailyNoteEl.value);
     noteSavedBadge.textContent = '저장됨';
   });
 
@@ -1189,15 +1547,20 @@
   setLongMin.value = settings.long;
   soundToggleBtn.textContent = settings.sound ? '🔔 소리 ON' : '🔕 소리 OFF';
 
-  function updatePomoLogUI() {
-    let log = { count: 0, minutes: 0 };
+  function getPomoLog(date) {
     try {
-      const raw = localStorage.getItem('pomo_log:' + TODAY);
-      if (raw) log = JSON.parse(raw);
+      const raw = localStorage.getItem(pomoLogKey(date));
+      if (raw) {
+        const p = JSON.parse(raw);
+        return { count: Number(p.count) || 0, minutes: Number(p.minutes) || 0 };
+      }
     } catch (e) {}
+    return { count: 0, minutes: 0 };
+  }
+  function updatePomoLogUI() {
+    const log = getPomoLog(viewDate);
     todayPomoBadge.textContent = `${log.count}세션 · ${log.minutes}분`;
   }
-  updatePomoLogUI();
 
   let currentMode = 'focus';
   let totalSec = settings.focus * 60;
@@ -1254,14 +1617,10 @@
     timerId = null;
     pomoToggleBtn.textContent = '시작';
     if (currentMode === 'focus') {
-      let log = { count: 0, minutes: 0 };
-      try {
-        const raw = localStorage.getItem('pomo_log:' + TODAY);
-        if (raw) log = JSON.parse(raw);
-      } catch (e) {}
+      const log = getPomoLog(TODAY);
       log.count += 1;
       log.minutes += Number(settings.focus);
-      localStorage.setItem('pomo_log:' + TODAY, JSON.stringify(log));
+      localStorage.setItem(pomoLogKey(TODAY), JSON.stringify(log));
       updatePomoLogUI();
       alarmBannerMsg.textContent = '🍅 집중 완료! 잠깐 쉬어 갈까요?';
       pomoStatusText.textContent = '집중 세션 완료!';
@@ -1332,7 +1691,438 @@
     });
   });
 
+  // 7. Date-scoped Today renderer
+  function renderDay() {
+    datePicker.value = viewDate;
+    const isToday = viewDate === TODAY;
+    const dt = parseDateKey(viewDate) || new Date();
+    const short = `${dt.getMonth() + 1}월 ${dt.getDate()}일`;
+    dateNavSub.textContent = isToday
+      ? '오늘의 플래너'
+      : `${formatDateKR(viewDate)} · ${viewDate < TODAY ? '지난 날짜' : '예정된 날짜'} 플래너`;
+    goTodayBtn.classList.toggle('btn-ghost', isToday);
+    goTodayBtn.classList.toggle('btn-primary', !isToday);
+    goalCardTitle.textContent = `🎯 ${isToday ? '오늘의 핵심 목표' : short + ' 핵심 목표'}`;
+    todoCardTitle.textContent = `✅ ${isToday ? '오늘 할 일' : short + ' 할 일'}`;
+    noteCardTitle.textContent = `✍️ ${isToday ? '빠른 필기 & 메모' : short + ' 메모'}`;
+    pomoCardTitle.textContent = `🍅 ${isToday ? '오늘 집중 기록' : short + ' 집중 기록'}`;
+    pomoHint.textContent = isToday
+      ? '뽀모도르 탭에서 집중 타이머를 완료하면 오늘의 집중 횟수와 시간이 자동으로 쌓여요.'
+      : '뽀모도르 집중은 오늘 날짜에 기록돼요. 이 날짜에 남아 있는 집중 기록이에요.';
+    newTodoInput.placeholder = isToday ? '할 일 추가 (예: 수학 기출 1회분)' : '이 날짜에 할 일 추가';
+    renderGoals();
+    renderTodos();
+    renderNote();
+    updatePomoLogUI();
+  }
+
+  // 8. Records archive (📚 기록)
+  const recordSearchInput = document.getElementById('recordSearchInput');
+  const recordCountBadge = document.getElementById('recordCountBadge');
+  const recordListEl = document.getElementById('recordList');
+  const exportBtn = document.getElementById('exportBtn');
+  const importBtn = document.getElementById('importBtn');
+  const copyTextBtn = document.getElementById('copyTextBtn');
+  const importFileInput = document.getElementById('importFileInput');
+  const recordStatus = document.getElementById('recordStatus');
+  const importConfirm = document.getElementById('importConfirm');
+  const importConfirmMsg = document.getElementById('importConfirmMsg');
+  const importConfirmYes = document.getElementById('importConfirmYes');
+  const importConfirmNo = document.getElementById('importConfirmNo');
+
+  const BACKUP_PREFIXES = ['goal:', 'todo:', 'note:', 'pomo_log:', 'class:', 'week_day:'];
+  const BACKUP_EXACT = ['week_goal', 'pomo_settings'];
+
+  let recordStatusTimer = null;
+  let pendingImportData = null;
+
+  function setRecordStatus(msg, isError) {
+    clearTimeout(recordStatusTimer);
+    recordStatus.textContent = msg || '';
+    recordStatus.classList.toggle('err', !!isError);
+    recordStatus.hidden = !msg;
+    if (msg) recordStatusTimer = setTimeout(() => { recordStatus.hidden = true; }, 4000);
+  }
+
+  function readDayRecord(date) {
+    const goals = [];
+    [1, 2, 3].forEach(n => {
+      const v = (localStorage.getItem(goalKey(date, n)) || '').trim();
+      if (v) goals.push({ n, text: v });
+    });
+    const todos = getTodos(date);
+    const noteRaw = localStorage.getItem(noteKey(date)) || '';
+    const note = noteRaw.trim() ? noteRaw : '';
+    const pomo = getPomoLog(date);
+    return { date, goals, todos, note, pomo };
+  }
+
+  function hasRecord(rec) {
+    return rec.goals.length > 0 || rec.todos.length > 0 || rec.note.trim() !== '' || rec.pomo.count > 0 || rec.pomo.minutes > 0;
+  }
+
+  function collectRecordDates() {
+    const dates = new Set();
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      let m;
+      if ((m = /^goal:(\d{4}-\d{2}-\d{2}):[123]$/.exec(k))) dates.add(m[1]);
+      else if ((m = /^todo:(\d{4}-\d{2}-\d{2}):/.exec(k))) dates.add(m[1]);
+      else if ((m = /^note:(\d{4}-\d{2}-\d{2})$/.exec(k))) dates.add(m[1]);
+      else if ((m = /^pomo_log:(\d{4}-\d{2}-\d{2})$/.exec(k))) dates.add(m[1]);
+    }
+    return [...dates]
+      .filter(d => parseDateKey(d) && hasRecord(readDayRecord(d)))
+      .sort((a, b) => b.localeCompare(a));
+  }
+
+  function recordMatches(rec, query) {
+    if (!query) return true;
+    const q = query.toLowerCase();
+    if (rec.goals.some(g => g.text.toLowerCase().includes(q))) return true;
+    if (rec.todos.some(t => t.text.toLowerCase().includes(q))) return true;
+    if (rec.note.toLowerCase().includes(q)) return true;
+    return false;
+  }
+
+  function appendHighlighted(parent, text, query) {
+    if (!query) {
+      parent.textContent = text;
+      return;
+    }
+    const lower = text.toLowerCase();
+    const q = query.toLowerCase();
+    let idx = 0;
+    while (idx < text.length) {
+      const found = lower.indexOf(q, idx);
+      if (found === -1) {
+        parent.appendChild(document.createTextNode(text.slice(idx)));
+        break;
+      }
+      if (found > idx) parent.appendChild(document.createTextNode(text.slice(idx, found)));
+      const mark = document.createElement('mark');
+      mark.className = 'hl';
+      mark.textContent = text.slice(found, found + q.length);
+      parent.appendChild(mark);
+      idx = found + q.length;
+    }
+  }
+
+  function buildRecordCard(rec, query) {
+    const card = document.createElement('article');
+    card.className = 'record-card';
+
+    const head = document.createElement('div');
+    head.className = 'record-head';
+    const dateEl = document.createElement('span');
+    dateEl.className = 'record-date';
+    dateEl.textContent = formatDateKR(rec.date);
+    head.appendChild(dateEl);
+    if (rec.date === TODAY) {
+      const todayBadge = document.createElement('span');
+      todayBadge.className = 'badge green';
+      todayBadge.textContent = '오늘';
+      head.appendChild(todayBadge);
+    }
+    const openBtn = document.createElement('button');
+    openBtn.type = 'button';
+    openBtn.className = 'btn btn-ghost btn-sm record-open-btn';
+    openBtn.textContent = '열기 · 수정';
+    openBtn.addEventListener('click', () => {
+      viewDate = rec.date;
+      renderDay();
+      switchTab('today');
+    });
+    head.appendChild(openBtn);
+    card.appendChild(head);
+
+    // 한눈 요약 칩
+    const chips = document.createElement('div');
+    chips.className = 'record-chips';
+    if (rec.goals.length) {
+      const chip = document.createElement('span');
+      chip.className = 'badge green';
+      chip.textContent = `🎯 목표 ${rec.goals.length}`;
+      chips.appendChild(chip);
+    }
+    if (rec.todos.length) {
+      const done = rec.todos.filter(t => t.done).length;
+      const pct = Math.round((done / rec.todos.length) * 100);
+      const chip = document.createElement('span');
+      chip.className = 'badge' + (pct === 100 ? ' green' : '');
+      chip.textContent = `✅ 할 일 ${done}/${rec.todos.length} · ${pct}%`;
+      chips.appendChild(chip);
+    }
+    const pomoChip = document.createElement('span');
+    const hasPomo = rec.pomo.count > 0 || rec.pomo.minutes > 0;
+    pomoChip.className = 'badge' + (hasPomo ? ' pomo' : '');
+    pomoChip.textContent = `🍅 ${rec.pomo.count}세션 · ${rec.pomo.minutes}분`;
+    chips.appendChild(pomoChip);
+    card.appendChild(chips);
+
+    // 핵심 목표
+    if (rec.goals.length) {
+      const sec = document.createElement('div');
+      sec.className = 'record-section';
+      const title = document.createElement('div');
+      title.className = 'record-section-title';
+      title.textContent = '🎯 핵심 목표';
+      sec.appendChild(title);
+      const list = document.createElement('div');
+      list.className = 'rec-goals';
+      rec.goals.forEach(g => {
+        const row = document.createElement('div');
+        row.className = 'rec-goal';
+        const num = document.createElement('span');
+        num.className = 'rec-goal-num';
+        num.textContent = g.n + '.';
+        const txt = document.createElement('span');
+        txt.className = 'rec-goal-text';
+        appendHighlighted(txt, g.text, query);
+        row.append(num, txt);
+        list.appendChild(row);
+      });
+      sec.appendChild(list);
+      card.appendChild(sec);
+    }
+
+    // 할 일
+    if (rec.todos.length) {
+      const done = rec.todos.filter(t => t.done).length;
+      const pct = Math.round((done / rec.todos.length) * 100);
+      const sec = document.createElement('div');
+      sec.className = 'record-section';
+      const title = document.createElement('div');
+      title.className = 'record-section-title';
+      const titleLabel = document.createElement('span');
+      titleLabel.textContent = `✅ 할 일 (${done}/${rec.todos.length} 완료 · ${pct}%)`;
+      const bar = document.createElement('span');
+      bar.className = 'rec-progress';
+      const fill = document.createElement('i');
+      fill.style.width = pct + '%';
+      bar.appendChild(fill);
+      title.append(titleLabel, bar);
+      sec.appendChild(title);
+      const list = document.createElement('div');
+      list.className = 'rec-todos';
+      rec.todos.forEach(t => {
+        const row = document.createElement('div');
+        row.className = 'rec-todo' + (t.done ? ' done' : '');
+        const mark = document.createElement('span');
+        mark.className = 'rec-mark';
+        mark.textContent = t.done ? '✓' : '○';
+        const txt = document.createElement('span');
+        txt.className = 'rec-todo-text';
+        appendHighlighted(txt, t.text, query);
+        row.append(mark, txt);
+        list.appendChild(row);
+      });
+      sec.appendChild(list);
+      card.appendChild(sec);
+    }
+
+    // 자유 메모
+    if (rec.note) {
+      const sec = document.createElement('div');
+      sec.className = 'record-section';
+      const title = document.createElement('div');
+      title.className = 'record-section-title';
+      title.textContent = '✍️ 메모';
+      sec.appendChild(title);
+      const noteEl = document.createElement('div');
+      noteEl.className = 'rec-note';
+      appendHighlighted(noteEl, rec.note, query);
+      sec.appendChild(noteEl);
+      card.appendChild(sec);
+    }
+
+    return card;
+  }
+
+  function renderRecords() {
+    const query = recordSearchInput.value.trim();
+    const allDates = collectRecordDates();
+    const shown = allDates.filter(d => recordMatches(readDayRecord(d), query));
+    recordCountBadge.textContent = query ? `검색 ${shown.length} / ${allDates.length}일` : `${allDates.length}일`;
+    recordListEl.innerHTML = '';
+
+    if (allDates.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'record-empty';
+      empty.textContent = '아직 기록이 없어요.\n오늘 탭에서 목표·할 일·메모를 적으면 여기에 날짜별로 모아 보여 드려요.';
+      recordListEl.appendChild(empty);
+      return;
+    }
+    if (shown.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'record-empty';
+      empty.textContent = `‘${query}’이(가) 들어간 기록이 없어요.`;
+      recordListEl.appendChild(empty);
+      return;
+    }
+    shown.forEach(date => recordListEl.appendChild(buildRecordCard(readDayRecord(date), query)));
+  }
+
+  // 내보내기 / 가져오기 / 텍스트 복사
+  function collectBackupData() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (BACKUP_EXACT.includes(k) || BACKUP_PREFIXES.some(p => k.startsWith(p))) {
+        data[k] = localStorage.getItem(k);
+      }
+    }
+    return data;
+  }
+
+  exportBtn.addEventListener('click', () => {
+    const payload = {
+      app: 'study-note',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data: collectBackupData()
+    };
+    try {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `study-note-backup-${TODAY}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setRecordStatus(`백업 파일을 내보냈어요 (${Object.keys(payload.data).length}개 항목).`);
+    } catch (e) {
+      setRecordStatus('내보내기에 실패했어요.', true);
+    }
+  });
+
+  function sanitizeBackup(obj) {
+    if (!obj || typeof obj !== 'object' || !obj.data || typeof obj.data !== 'object') return null;
+    const clean = {};
+    Object.keys(obj.data).forEach(k => {
+      const v = obj.data[k];
+      if (typeof v !== 'string') return;
+      if (BACKUP_EXACT.includes(k) || BACKUP_PREFIXES.some(p => k.startsWith(p))) clean[k] = v;
+    });
+    return clean;
+  }
+
+  importBtn.addEventListener('click', () => importFileInput.click());
+  importFileInput.addEventListener('change', () => {
+    const file = importFileInput.files && importFileInput.files[0];
+    importFileInput.value = '';
+    if (!file) return;
+    pendingImportData = null;
+    importConfirm.hidden = true;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        const clean = sanitizeBackup(parsed);
+        if (!clean || Object.keys(clean).length === 0) {
+          setRecordStatus('스터디 노트 백업 파일이 아니거나 읽을 내용이 없어요.', true);
+          return;
+        }
+        pendingImportData = clean;
+        const dates = new Set();
+        Object.keys(clean).forEach(k => {
+          const m = /(?:^|:)(\d{4}-\d{2}-\d{2})(?::|$)/.exec(k);
+          if (m) dates.add(m[1]);
+        });
+        importConfirmMsg.textContent = `백업에서 날짜 기록 ${dates.size}일 · 항목 ${Object.keys(clean).length}개를 찾았어요. 같은 항목은 백업 내용으로 덮어써요.`;
+        importConfirm.hidden = false;
+        setRecordStatus('');
+      } catch (e) {
+        setRecordStatus('파일을 읽지 못했어요. JSON 백업 파일인지 확인해 주세요.', true);
+      }
+    };
+    reader.onerror = () => setRecordStatus('파일을 읽지 못했어요.', true);
+    reader.readAsText(file);
+  });
+
+  importConfirmYes.addEventListener('click', () => {
+    if (!pendingImportData) return;
+    const count = Object.keys(pendingImportData).length;
+    Object.keys(pendingImportData).forEach(k => localStorage.setItem(k, pendingImportData[k]));
+    pendingImportData = null;
+    importConfirm.hidden = true;
+    renderDay();
+    renderRecords();
+    setRecordStatus(`백업을 가져왔어요 (${count}개 항목).`);
+  });
+  importConfirmNo.addEventListener('click', () => {
+    pendingImportData = null;
+    importConfirm.hidden = true;
+  });
+
+  function buildPlainText() {
+    const dates = collectRecordDates();
+    if (dates.length === 0) return '아직 스터디 노트에 기록이 없어요.';
+    const lines = [`📒 건영의 스터디 노트 기록 (${dates.length}일)`];
+    dates.forEach(date => {
+      const rec = readDayRecord(date);
+      lines.push('');
+      lines.push(`■ ${formatDateKR(date)}${date === TODAY ? ' [오늘]' : ''}`);
+      if (rec.goals.length) {
+        lines.push('🎯 핵심 목표');
+        rec.goals.forEach(g => lines.push(`  ${g.n}. ${g.text}`));
+      }
+      if (rec.todos.length) {
+        const done = rec.todos.filter(t => t.done).length;
+        lines.push(`✅ 할 일 (${done}/${rec.todos.length} 완료)`);
+        rec.todos.forEach(t => lines.push(`  ${t.done ? '[x]' : '[ ]'} ${t.text}`));
+      }
+      if (rec.pomo.count > 0 || rec.pomo.minutes > 0) {
+        lines.push(`🍅 집중: ${rec.pomo.count}세션 · ${rec.pomo.minutes}분`);
+      }
+      if (rec.note) {
+        lines.push('✍️ 메모');
+        rec.note.split('\n').forEach(l => lines.push('  ' + l));
+      }
+    });
+    return lines.join('\n');
+  }
+
+  async function copyToClipboard(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) {}
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  copyTextBtn.addEventListener('click', async () => {
+    const ok = await copyToClipboard(buildPlainText());
+    if (ok) setRecordStatus('기록을 텍스트로 복사했어요.');
+    else setRecordStatus('텍스트를 복사하지 못했어요. 내보내기로 백업해 보세요.', true);
+  });
+
+  recordSearchInput.addEventListener('input', renderRecords);
+
   renderClock();
+  renderDay();
+  const savedTab = sessionStorage.getItem('active_tab');
+  if (savedTab && document.getElementById('panel-' + savedTab)) switchTab(savedTab);
 })();
 </script>
 </body>
