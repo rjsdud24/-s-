@@ -636,6 +636,23 @@
   .record-status.err {
     color: var(--pomo);
   }
+  .copy-text-wrap {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .copy-text-box {
+    min-height: 140px;
+    max-height: 320px;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.55;
+    white-space: pre;
+    resize: vertical;
+    user-select: text;
+    -webkit-user-select: text;
+  }
   .import-confirm {
     margin-top: 10px;
     padding: 10px 12px;
@@ -1034,6 +1051,12 @@
         </div>
       </div>
       <div class="record-status" id="recordStatus" hidden></div>
+      <div class="copy-text-wrap" id="copyTextWrap" hidden>
+        <textarea class="copy-text-box" id="copyTextArea" readonly aria-label="복사할 기록 텍스트"></textarea>
+        <div class="import-confirm-actions">
+          <button class="btn btn-ghost btn-sm" id="copyTextCloseBtn" type="button">닫기</button>
+        </div>
+      </div>
       <div class="import-confirm" id="importConfirm" hidden>
         <span id="importConfirmMsg"></span>
         <div class="import-confirm-actions">
@@ -1729,6 +1752,9 @@
   const importConfirmMsg = document.getElementById('importConfirmMsg');
   const importConfirmYes = document.getElementById('importConfirmYes');
   const importConfirmNo = document.getElementById('importConfirmNo');
+  const copyTextWrap = document.getElementById('copyTextWrap');
+  const copyTextArea = document.getElementById('copyTextArea');
+  const copyTextCloseBtn = document.getElementById('copyTextCloseBtn');
 
   const BACKUP_PREFIXES = ['goal:', 'todo:', 'note:', 'pomo_log:', 'class:', 'week_day:'];
   const BACKUP_EXACT = ['week_goal', 'pomo_settings'];
@@ -2087,35 +2113,27 @@
     return lines.join('\n');
   }
 
-  async function copyToClipboard(text) {
+  function copyToClipboard(text) {
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch (e) {}
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, text.length);
-      const ok = document.execCommand('copy');
-      ta.remove();
-      return ok;
+      copyTextArea.value = text;
+      copyTextArea.focus();
+      copyTextArea.select();
+      copyTextArea.setSelectionRange(0, text.length);
+      return document.execCommand('copy');
     } catch (e) {
       return false;
     }
   }
 
-  copyTextBtn.addEventListener('click', async () => {
-    const ok = await copyToClipboard(buildPlainText());
-    if (ok) setRecordStatus('기록을 텍스트로 복사했어요.');
-    else setRecordStatus('텍스트를 복사하지 못했어요. 내보내기로 백업해 보세요.', true);
+  copyTextBtn.addEventListener('click', () => {
+    const text = buildPlainText();
+    copyTextArea.value = text;
+    copyTextWrap.hidden = false;
+    const ok = copyToClipboard(text);
+    if (ok) setRecordStatus('기록을 텍스트로 복사했어요. 아래 상자에서도 확인할 수 있어요.');
+    else setRecordStatus('아래 상자의 텍스트를 길게 눌러 복사해 주세요.');
   });
+  copyTextCloseBtn.addEventListener('click', () => { copyTextWrap.hidden = true; });
 
   recordSearchInput.addEventListener('input', renderRecords);
 
