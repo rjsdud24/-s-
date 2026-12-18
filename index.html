@@ -1270,7 +1270,9 @@
       inp.placeholder = isToday ? `오늘의 목표 ${idx}` : `핵심 목표 ${idx}`;
       inp.value = localStorage.getItem(goalKey(viewDate, idx)) || '';
       inp.addEventListener('input', () => {
-        localStorage.setItem(goalKey(viewDate, idx), inp.value);
+        const key = goalKey(viewDate, idx);
+        if (inp.value === '') localStorage.removeItem(key);
+        else localStorage.setItem(key, inp.value);
       });
       row.append(num, inp);
       goalListEl.appendChild(row);
@@ -1379,8 +1381,14 @@
     noteSavedBadge.textContent = '자동 저장';
   }
   dailyNoteEl.addEventListener('input', () => {
-    localStorage.setItem(noteKey(viewDate), dailyNoteEl.value);
-    noteSavedBadge.textContent = '저장됨';
+    const key = noteKey(viewDate);
+    if (dailyNoteEl.value === '') {
+      localStorage.removeItem(key);
+      noteSavedBadge.textContent = '자동 저장';
+    } else {
+      localStorage.setItem(key, dailyNoteEl.value);
+      noteSavedBadge.textContent = '저장됨';
+    }
   });
 
   // 4. Weekly Planner (week_goal, week_day:{0..6})
