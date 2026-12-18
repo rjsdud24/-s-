@@ -135,7 +135,7 @@
     background: var(--surface);
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
   }
@@ -451,6 +451,24 @@
     opacity: 0.88;
     font-weight: 500;
   }
+
+  /* Compact timer in Today */
+  .inline-pomo-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .inline-pomo-time { flex: 1; min-width: 0; }
+  .inline-pomo-main .pomo-clock { font-size: clamp(30px, 5vw, 38px); line-height: 1.2; }
+  .inline-pomo-main .pomo-status { overflow-wrap: anywhere; }
+  .inline-pomo-toggle { min-width: 86px; min-height: 44px; }
+  .inline-pomo-toggle[aria-pressed="true"] { background: var(--pomo-soft); color: var(--pomo); border: 1px solid var(--pomo); }
+  .inline-pomo-track { height: 5px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: 12px 0 8px; }
+  .inline-pomo-track > div { height: 100%; width: 100%; background: var(--pomo); border-radius: 99px; transition: width 0.3s linear; }
+  .inline-pomo-details { font-size: 12px; color: var(--text-sub); }
+  .inline-pomo-details summary { cursor: pointer; padding: 4px 0; font-weight: 600; }
+  .inline-pomo-details .pomo-modes { gap: 5px; margin: 8px 0 10px; justify-content: flex-start; }
+  .inline-pomo-details .mode-chip { padding: 5px 8px; font-size: 12px; }
+  .inline-pomo-details .pomo-controls { flex-wrap: wrap; margin-bottom: 8px; }
+  .inline-pomo-details .pomo-settings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inline-pomo-hint { margin: 8px 0 0; font-size: 12px; color: var(--text-sub); }
+  .today-pomo-card .alarm-banner { flex-wrap: wrap; font-size: 13px; margin-bottom: 8px; }
 
   /* Pomodoro */
   .pomo-box {
@@ -865,7 +883,6 @@
     <button class="tab-btn active" data-tab="today" type="button"><span class="ico">📝</span>오늘</button>
     <button class="tab-btn" data-tab="week" type="button"><span class="ico">📅</span>주간</button>
     <button class="tab-btn" data-tab="timetable" type="button"><span class="ico">🎓</span>시간표</button>
-    <button class="tab-btn" data-tab="pomo" type="button"><span class="ico">🍅</span>뽀모도르</button>
     <button class="tab-btn" data-tab="records" type="button"><span class="ico">📚</span>기록</button>
   </nav>
 
@@ -889,6 +906,57 @@
         <textarea class="note-area" id="dailyNote" placeholder="공부한 내용, 암기할 공식, 오늘 떠오른 생각을 자유롭게 적어 두세요."></textarea>
       </div>
 
+      <div class="card today-pomo-card" id="inlinePomoCard">
+        <div class="card-head">
+          <h2 class="card-title">🍅 뽀모도르</h2>
+          <span class="badge green" id="todayPomoBadge" title="오늘 완료한 집중 세션">0세션 · 0분</span>
+        </div>
+        <div class="alarm-banner" id="alarmBanner">
+          <span id="alarmBannerMsg">⏰ 시간이 끝났어요!</span>
+          <button class="btn btn-pomo btn-sm" id="stopAlarmBtn" type="button">확인</button>
+        </div>
+        <div class="inline-pomo-main">
+          <div class="inline-pomo-time">
+            <div class="pomo-clock" id="pomoClock" aria-label="남은 시간">25:00</div>
+            <div class="pomo-status" id="pomoStatusText" aria-live="polite">집중 준비 완료</div>
+          </div>
+          <button class="btn btn-pomo inline-pomo-toggle" id="pomoToggleBtn" type="button" aria-pressed="false">시작</button>
+        </div>
+        <div class="inline-pomo-track" aria-hidden="true"><div id="ringProgress"></div></div>
+        <details class="inline-pomo-details">
+          <summary>타이머 설정</summary>
+        <div class="pomo-modes">
+          <button class="mode-chip active" data-mode="focus" type="button">🔥 집중</button>
+          <button class="mode-chip" data-mode="short" type="button">☕ 짧은 휴식</button>
+          <button class="mode-chip" data-mode="long" type="button">🌿 긴 휴식</button>
+        </div>
+        <div style="width:100%; max-width:340px; margin-bottom:14px;">
+          <select id="pomoTaskSelect" aria-label="집중할 할일 선택">
+            <option value="">자유 집중 (할 일 선택 안 함)</option>
+          </select>
+        </div>
+          <div class="pomo-controls">
+            <button class="btn btn-ghost btn-sm" id="pomoResetBtn" type="button">초기화</button>
+            <button class="btn btn-ghost btn-sm" id="soundToggleBtn" type="button">🔔 소리 ON</button>
+          </div>
+        <div class="pomo-settings" style="max-width:360px;">
+          <div>
+            <label for="setFocusMin">집중 (분)</label>
+            <input type="number" id="setFocusMin" min="1" max="120" value="25" />
+          </div>
+          <div>
+            <label for="setShortMin">짧은 휴식 (분)</label>
+            <input type="number" id="setShortMin" min="1" max="60" value="5" />
+          </div>
+          <div>
+            <label for="setLongMin">긴 휴식 (분)</label>
+            <input type="number" id="setLongMin" min="1" max="60" value="15" />
+          </div>
+        </div>
+        </details>
+        <p id="pomoHint" class="inline-pomo-hint" hidden></p>
+      </div>
+
       <div class="card today-todo-card">
         <div class="card-head">
           <h2 class="card-title" id="todoCardTitle">✅ 오늘 할 일</h2>
@@ -899,16 +967,6 @@
           <button class="btn btn-primary" id="addTodoBtn" type="button">추가</button>
         </div>
         <div class="todo-list" id="todoList"></div>
-      </div>
-
-      <div class="card today-pomo-card">
-        <div class="card-head">
-          <h2 class="card-title" id="pomoCardTitle">🍅 오늘 집중 기록</h2>
-          <span class="badge green" id="todayPomoBadge">0세션 · 0분</span>
-        </div>
-        <p id="pomoHint" style="margin:0; font-size:13px; color:var(--text-sub);">
-          뽀모도르 탭에서 집중 타이머를 완료하면 오늘의 집중 횟수와 시간이 자동으로 쌓여요.
-        </p>
       </div>
     </div>
   </section>
@@ -948,62 +1006,6 @@
       <p style="margin:10px 0 0; font-size:12px; color:var(--text-sub);">
         빈 칸을 누르면 수업을 추가하고, 들어있는 수업을 누르면 수정하거나 삭제할 수 있어요.
       </p>
-    </div>
-  </section>
-
-  <!-- 4. POMODORO PANEL -->
-  <section class="panel" id="panel-pomo">
-    <div class="card">
-      <div class="alarm-banner" id="alarmBanner">
-        <span id="alarmBannerMsg">⏰ 시간이 끝났어요!</span>
-        <button class="btn btn-pomo btn-sm" id="stopAlarmBtn" type="button">확인</button>
-      </div>
-
-      <div class="pomo-box">
-        <div class="pomo-modes">
-          <button class="mode-chip active" data-mode="focus" type="button">🔥 집중</button>
-          <button class="mode-chip" data-mode="short" type="button">☕ 짧은 휴식</button>
-          <button class="mode-chip" data-mode="long" type="button">🌿 긴 휴식</button>
-        </div>
-
-        <div class="ring-wrap">
-          <svg viewBox="0 0 220 220">
-            <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
-            <circle class="ring-fg" id="ringProgress" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
-          </svg>
-          <div class="ring-center">
-            <div class="pomo-clock" id="pomoClock">25:00</div>
-            <div class="pomo-status" id="pomoStatusText">집중 준비 완료</div>
-          </div>
-        </div>
-
-        <div style="width:100%; max-width:340px; margin-bottom:14px;">
-          <select id="pomoTaskSelect" aria-label="집중할 할일 선택">
-            <option value="">자유 집중 (할 일 선택 안 함)</option>
-          </select>
-        </div>
-
-        <div class="pomo-controls">
-          <button class="btn btn-pomo" id="pomoToggleBtn" type="button">시작</button>
-          <button class="btn btn-ghost" id="pomoResetBtn" type="button">초기화</button>
-          <button class="btn btn-ghost" id="soundToggleBtn" type="button">🔔 소리 ON</button>
-        </div>
-
-        <div class="pomo-settings" style="max-width:360px;">
-          <div>
-            <label for="setFocusMin">집중 (분)</label>
-            <input type="number" id="setFocusMin" min="1" max="120" value="25" />
-          </div>
-          <div>
-            <label for="setShortMin">짧은 휴식 (분)</label>
-            <input type="number" id="setShortMin" min="1" max="60" value="5" />
-          </div>
-          <div>
-            <label for="setLongMin">긴 휴식 (분)</label>
-            <input type="number" id="setLongMin" min="1" max="60" value="15" />
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1200,7 +1202,10 @@
     if (tabName === 'records') renderRecords();
   }
   tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-  document.getElementById('miniPomoBtn').addEventListener('click', () => switchTab('pomo'));
+  document.getElementById('miniPomoBtn').addEventListener('click', () => {
+    switchTab('today');
+    document.getElementById('inlinePomoCard').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
 
   // 0. Date navigation in Today tab
   const datePicker = document.getElementById('datePicker');
@@ -1210,7 +1215,6 @@
   const dateNavSub = document.getElementById('dateNavSub');
   const todoCardTitle = document.getElementById('todoCardTitle');
   const noteCardTitle = document.getElementById('noteCardTitle');
-  const pomoCardTitle = document.getElementById('pomoCardTitle');
   const pomoHint = document.getElementById('pomoHint');
 
   prevDateBtn.addEventListener('click', () => { viewDate = shiftDateKey(viewDate, -1); renderDay(); });
@@ -1537,7 +1541,7 @@
     return { count: 0, minutes: 0 };
   }
   function updatePomoLogUI() {
-    const log = getPomoLog(viewDate);
+    const log = getPomoLog(todayKey());
     todayPomoBadge.textContent = `${log.count}세션 · ${log.minutes}분`;
   }
 
@@ -1558,7 +1562,8 @@
     pomoClock.textContent = str;
     miniPomoText.textContent = str;
     const ratio = totalSec > 0 ? remainSec / totalSec : 1;
-    ringProgress.style.strokeDashoffset = String(CIRC * (1 - ratio));
+    ringProgress.style.width = (Math.max(0, Math.min(1, ratio)) * 100) + '%';
+    pomoToggleBtn.setAttribute('aria-pressed', String(timerId !== null));
     miniPomoBtn.classList.toggle('running', timerId !== null);
   }
 
@@ -1596,10 +1601,11 @@
     timerId = null;
     pomoToggleBtn.textContent = '시작';
     if (currentMode === 'focus') {
-      const log = getPomoLog(TODAY);
+      const logDate = todayKey();
+      const log = getPomoLog(logDate);
       log.count += 1;
-      log.minutes += Number(settings.focus);
-      localStorage.setItem(pomoLogKey(TODAY), JSON.stringify(log));
+      log.minutes += totalSec / 60;
+      localStorage.setItem(pomoLogKey(logDate), JSON.stringify(log));
       updatePomoLogUI();
       alarmBannerMsg.textContent = '🍅 집중 완료! 잠깐 쉬어 갈까요?';
       pomoStatusText.textContent = '집중 세션 완료!';
@@ -1637,6 +1643,10 @@
       pomoStatusText.textContent = '일시정지';
       renderClock();
     } else {
+      if (remainSec <= 0) {
+        totalSec = Number(settings[currentMode]) * 60;
+        remainSec = totalSec;
+      }
       pomoToggleBtn.textContent = '일시정지';
       const taskLabel = pomoTaskSelect.value ? `집중 중: ${pomoTaskSelect.value}` : (currentMode === 'focus' ? '열심히 집중 중!' : '편하게 쉬는 중');
       pomoStatusText.textContent = taskLabel;
@@ -1683,10 +1693,8 @@
     goTodayBtn.classList.toggle('btn-primary', !isToday);
     todoCardTitle.textContent = `✅ ${isToday ? '오늘 할 일' : short + ' 할 일'}`;
     noteCardTitle.textContent = `✍️ ${isToday ? '빠른 필기 & 메모' : short + ' 메모'}`;
-    pomoCardTitle.textContent = `🍅 ${isToday ? '오늘 집중 기록' : short + ' 집중 기록'}`;
-    pomoHint.textContent = isToday
-      ? '뽀모도르 탭에서 집중 타이머를 완료하면 오늘의 집중 횟수와 시간이 자동으로 쌓여요.'
-      : '뽀모도르 집중은 오늘 날짜에 기록돼요. 이 날짜에 남아 있는 집중 기록이에요.';
+    pomoHint.hidden = isToday;
+    pomoHint.textContent = isToday ? '' : '타이머는 오늘 날짜의 집중 기록에 저장돼요.';
     newTodoInput.placeholder = isToday ? '할 일 추가 (예: 수학 기출 1회분)' : '이 날짜에 할 일 추가';
     renderTodos();
     renderNote();
@@ -2094,7 +2102,8 @@
   renderClock();
   renderDay();
   const savedTab = sessionStorage.getItem('active_tab');
-  if (savedTab && document.getElementById('panel-' + savedTab)) switchTab(savedTab);
+  if (savedTab === 'pomo') switchTab('today');
+  else if (savedTab && document.getElementById('panel-' + savedTab)) switchTab(savedTab);
 })();
 </script>
 </body>
