@@ -1047,7 +1047,7 @@
           <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">⬇️ 내보내기</button>
           <button class="btn btn-ghost btn-sm" id="importBtn" type="button">⬆️ 가져오기</button>
           <button class="btn btn-ghost btn-sm" id="copyTextBtn" type="button">📋 텍스트 복사</button>
-          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+          <input type="file" id="importFileInput" accept=".json,application/json" tabindex="-1" aria-label="백업 파일 선택" style="position:absolute; width:1px; height:1px; opacity:0; overflow:hidden;" />
         </div>
       </div>
       <div class="record-status" id="recordStatus" hidden></div>
