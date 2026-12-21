@@ -1,5 +1,5 @@
 {
-  "enabled": false,
+  "enabled": true,
   "firebaseConfig": {
     "apiKey": "AIzaSyBWixFeBwBYDf_T2ddBUSzI2HplgoVwth0",
     "authDomain": "study-note-e40e8.firebaseapp.com",
