@@ -31,6 +31,6 @@ self.addEventListener("fetch",event=>{
    }finally{clearTimeout(timer)}
   })());
  }else if(ASSETS.includes(url.href)&&url.href!==INDEX){
-  event.respondWith((async()=>{const cache=await caches.open(CACHE);return (await cache.match(req))||fetch(req)})());
+  event.respondWith((async()=>{const cache=await caches.open(CACHE);try{const response=await fetch(req,{cache:"no-cache"});if(response.ok){await cache.put(req,response.clone());return response}}catch(e){}return (await cache.match(req))||Response.error()})());
  }
 });
