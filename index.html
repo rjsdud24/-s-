@@ -864,6 +864,38 @@
     gap: 8px;
     margin-top: 14px;
   }
+
+/* Computer skills practice v1 */
+.tabbar{grid-template-columns:repeat(5,minmax(0,1fr))}
+#panel-computer .cs-wrap{max-width:900px;margin:auto}
+#panel-computer .cs-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#panel-computer .cs-muted{color:var(--text-sub);font-size:13px;line-height:1.6}
+#panel-computer .cs-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+#panel-computer .cs-stat{background:var(--surface-2);border-radius:10px;padding:12px 6px;text-align:center;font-size:12px;color:var(--text-sub)}
+#panel-computer .cs-stat strong{display:block;color:var(--text);font-size:22px}
+#panel-computer .cs-progress{height:8px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+#panel-computer .cs-progress>div{height:100%;background:var(--accent);transition:width .2s}
+#panel-computer .cs-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+#panel-computer .cs-filters label{display:grid;gap:4px;font-size:12px;color:var(--text-sub)}
+#panel-computer select,#panel-computer textarea{width:100%;min-width:0;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:10px}
+#panel-computer .cs-scroll{overflow-x:auto;margin:12px 0}
+#panel-computer table{border-collapse:collapse;width:100%;min-width:445px;font-size:12px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+#panel-computer th,#panel-computer td{padding:7px 6px;border:1px solid var(--border)}
+#panel-computer thead th{background:var(--accent-soft);color:var(--accent)}
+#panel-computer tbody th{background:var(--surface-2);color:var(--text-sub)}
+#panel-computer .cs-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+#panel-computer .cs-keys{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+#panel-computer .cs-keys button{min-width:35px;padding:8px;border:1px solid var(--border);border-radius:8px;color:var(--text);background:var(--surface-2);font:600 14px monospace;cursor:pointer}
+#panel-computer .cs-question{font-size:17px;font-weight:650;line-height:1.7;margin:12px 0}
+#panel-computer textarea{font:15px/1.6 monospace;resize:vertical;min-height:100px}
+#panel-computer .cs-result{margin:12px 0;background:var(--surface-2);padding:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+#panel-computer .cs-result[hidden],#panel-computer [hidden]{display:none!important}
+#panel-computer .cs-result[data-state="correct"]{border-left:4px solid var(--accent)}
+#panel-computer .cs-result[data-state="wrong"]{border-left:4px solid var(--warn)}
+#panel-computer .cs-note{font-size:12px;line-height:1.6;color:var(--text-sub);margin:10px 0}
+#panel-computer .cs-review{display:grid;gap:8px;margin-top:10px}
+#panel-computer .cs-review button{width:100%;text-align:left;white-space:normal}
+@media(min-width:650px){#panel-computer .cs-filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -884,6 +916,7 @@
     <button class="tab-btn" data-tab="week" type="button"><span class="ico">📅</span>주간</button>
     <button class="tab-btn" data-tab="timetable" type="button"><span class="ico">🎓</span>시간표</button>
     <button class="tab-btn" data-tab="records" type="button"><span class="ico">📚</span>기록</button>
+    <button class="tab-btn" data-tab="computer" type="button"><span class="ico">▦</span>컴활</button>
   </nav>
 
   <!-- 1. TODAY PANEL -->
@@ -1041,6 +1074,64 @@
       </div>
     </div>
     <div class="record-list" id="recordList"></div>
+  </section>
+
+  <!-- Computer skills practice -->
+  <section class="panel" id="panel-computer">
+    <div class="cs-wrap">
+      <div class="card">
+        <div class="cs-top"><h2 class="card-title">컴활 1급 실기 연습</h2><span class="cs-muted">휴대폰 학습 · 자체 제작 문제</span></div>
+        <p class="cs-muted">함수, 액세스, VBA를 직접 입력하며 연습하고 틀린 문제를 다시 풀어보세요.</p>
+        <div class="cs-stats"><div class="cs-stat"><strong id="csSolved">0</strong>정답 완료</div><div class="cs-stat"><strong id="csTotal">0</strong>전체 문제</div><div class="cs-stat"><strong id="csWrong">0</strong>복습 필요</div></div>
+        <div class="cs-progress" role="progressbar" aria-label="학습 진도" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="csBar" style="width:0%"></div></div>
+        <div class="cs-filters">
+          <label>과목<select id="csCategory"><option value="전체">전체</option><option>엑셀</option><option>액세스</option><option>VBA</option><option>작업순서</option></select></label>
+          <label>난이도<select id="csLevel"><option value="전체">전체</option><option>기초</option><option>응용</option><option>심화</option></select></label>
+          <label>학습 모드<select id="csMode"><option value="all">전체 문제</option><option value="new">미완료 문제</option><option value="wrong">오답 복습</option></select></label>
+          <label>문제 이동<select id="csJump" aria-label="문제 선택"></select></label>
+        </div>
+      </div>
+      <div class="card" id="csPractice">
+        <div class="cs-top"><span class="cs-muted" id="csPosition"></span><span class="cs-muted" id="csTopic"></span></div>
+        <p class="cs-question" id="csQuestion"></p>
+        <div id="csSheet" hidden>
+          <p class="cs-muted" id="csSheetLabel">연습 데이터</p>
+          <div class="cs-scroll"><table aria-label="연습 데이터"><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody>
+          <tr><th>1</th><td>사번</td><td>이름</td><td>부서</td><td>점수</td><td>판매액</td><td>수량</td></tr>
+          <tr><th>2</th><td>AA01</td><td>김민수</td><td>영업</td><td>85</td><td>3500</td><td>5</td></tr>
+          <tr><th>3</th><td>AA02</td><td>이지훈</td><td>인사</td><td>72</td><td>1200</td><td>3</td></tr>
+          <tr><th>4</th><td>BB03</td><td>김서연</td><td>영업</td><td>91</td><td>4800</td><td>6</td></tr>
+          <tr><th>5</th><td>BB04</td><td>박지우</td><td>기획</td><td>65</td><td>900</td><td>0</td></tr>
+          <tr><th>6</th><td>CC05</td><td>최유진</td><td>영업</td><td>78</td><td>2400</td><td>4</td></tr></tbody></table></div>
+        </div>
+        <label for="csAnswer" class="cs-muted">답안 입력</label>
+        <textarea id="csAnswer" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="수식 또는 답안을 입력하세요"></textarea>
+        <div class="cs-keys" id="csKeys" aria-label="수식 입력 보조 키"></div>
+        <div class="cs-row">
+          <button type="button" class="btn btn-primary" id="csCheck">채점</button>
+          <button type="button" class="btn btn-ghost" id="csHint">힌트</button>
+          <button type="button" class="btn btn-ghost" id="csReveal">정답·해설</button>
+        </div>
+        <div class="cs-result" id="csFeedback" role="status" aria-live="polite" hidden></div>
+        <div class="cs-row">
+          <button type="button" class="btn btn-ghost" id="csPrev">이전</button>
+          <button type="button" class="btn btn-primary" id="csNext">다음 문제</button>
+          <button type="button" class="btn btn-ghost" id="csRandom">랜덤</button>
+        </div>
+      </div>
+      <div class="card" id="csEmpty" hidden><p class="cs-muted">해당 조건의 문제가 없습니다. 과목 또는 학습 모드를 바꿔주세요.</p></div>
+      <div class="card">
+        <div class="cs-top"><h2 class="card-title">오답노트</h2><button class="btn btn-ghost btn-sm" type="button" id="csReviewMode">오답만 풀기</button></div>
+        <div class="cs-review" id="csReview"></div>
+        <p class="cs-note">기록은 이 브라우저에 자동 저장됩니다. 기존 스터디 기록 백업과 별도로 관리되며 다른 기기에 자동 동기화되지 않습니다.</p>
+        <div class="cs-row"><button class="btn btn-ghost btn-sm" id="csReset" type="button">컴활 기록 초기화</button></div>
+      </div>
+      <div class="card"><h2 class="card-title">실제 PC 실습 체크리스트</h2>
+        <p class="cs-muted">아래 작업은 이 탭만으로 숙련하기 어려워 실제 Office에서 연습해야 합니다.</p>
+        <div id="csChecklist" class="cs-review"></div>
+        <p class="cs-note">이 탭은 시험 대비용 자체 제작 문제이며 공식 기출이나 실제 시험 환경이 아닙니다. 기준 답안과 문법상 동일한 형태를 중심으로 채점하며, 다른 유효한 풀이가 오답으로 표시될 수 있습니다.</p>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -2104,6 +2195,119 @@
   const savedTab = sessionStorage.getItem('active_tab');
   if (savedTab === 'pomo') switchTab('today');
   else if (savedTab && document.getElementById('panel-' + savedTab)) switchTab(savedTab);
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+const bank=[["e01","엑셀","기초","SUM","D7에 D2:D6의 점수 합계를 구하시오.","=SUM(D2:D6)","SUM(범위)는 숫자의 합계를 구한다.","=SUM(범위)"],["e02","엑셀","기초","AVERAGE","D7에 D2:D6의 평균 점수를 구하시오.","=AVERAGE(D2:D6)","AVERAGE는 숫자의 산술평균을 구한다.","=AVERAGE(범위)"],["e03","엑셀","기초","IF","G2에 D2 점수가 80 이상이면 합격, 아니면 불합격을 표시하시오.","=IF(D2>=80,\"합격\",\"불합격\")","IF(조건,참일 때,거짓일 때). 문자 결과에는 큰따옴표를 쓴다.","IF(조건,참,거짓)"],["e04","엑셀","기초","COUNTIF","G2에 점수가 80 이상인 사람 수를 구하시오.","=COUNTIF(D2:D6,\">=80\")","COUNTIF의 비교 조건은 큰따옴표 안에 쓴다.","COUNTIF(범위,조건)"],["e05","엑셀","기초","SUMIF","G2에 부서가 영업인 사람들의 판매액 합계를 구하시오.","=SUMIF(C2:C6,\"영업\",E2:E6)","조건 범위와 합계 범위를 구분한다.","SUMIF(조건범위,조건,합계범위)"],["e06","엑셀","기초","ROUND","G2에 E2의 판매액을 백의 자리까지 반올림하시오.","=ROUND(E2,-2)","자릿수가 -2이면 백의 자리까지 반올림한다.","ROUND(수,자릿수)"],["e07","엑셀","기초","LEFT","G2에 A2 사번의 앞 두 글자를 표시하시오.","=LEFT(A2,2)","LEFT는 문자열 왼쪽부터 지정한 글자 수를 추출한다.","LEFT(문자열,글자수)"],["e08","엑셀","기초","MID","G2에 A2 사번의 세 번째 글자부터 두 글자를 표시하시오.","=MID(A2,3,2)","MID의 시작 위치는 1부터 센다.","MID(문자열,시작위치,글자수)"],["e09","엑셀","응용","IF / AND","G2에 점수가 80 이상이고 판매액이 3000 이상이면 우수, 아니면 일반을 표시하시오.","=IF(AND(D2>=80,E2>=3000),\"우수\",\"일반\")","AND는 모든 조건이 참일 때 참이다.","IF(AND(조건1,조건2),참,거짓)"],["e10","엑셀","응용","COUNTIFS","G2에 부서가 영업이고 점수가 80 이상인 사람 수를 구하시오.","=COUNTIFS(C2:C6,\"영업\",D2:D6,\">=80\")","조건 범위와 조건을 쌍으로 나열한다.","COUNTIFS(범위1,조건1,범위2,조건2)"],["e11","엑셀","응용","SUMIFS","G2에 부서가 영업이고 점수가 80 이상인 사람들의 판매액 합계를 구하시오.","=SUMIFS(E2:E6,C2:C6,\"영업\",D2:D6,\">=80\")","SUMIFS는 합계 범위가 첫 번째 인수다.","SUMIFS(합계범위,범위1,조건1,...)"],["e12","엑셀","응용","RANK.EQ","G2에 D2 점수의 내림차순 순위를 구하시오. 아래로 복사 가능하도록 비교 범위는 절대 참조하시오.","=RANK.EQ(D2,$D$2:$D$6,0)","0은 내림차순이며, $로 비교 범위를 고정한다.","RANK.EQ(수,참조범위,순서)"],["e13","엑셀","응용","VLOOKUP","G2에 사번 A2를 기준으로 A2:E6 표의 판매액을 정확히 일치하는 방식으로 찾으시오. 조회 범위는 절대 참조하시오.","=VLOOKUP(A2,$A$2:$E$6,5,FALSE)","판매액은 조회 표의 다섯 번째 열이다. FALSE는 정확히 일치.","VLOOKUP(찾을값,표,열번호,FALSE)"],["e14","엑셀","응용","INDEX / MATCH","G2에 A2의 사번에 대응하는 판매액을 INDEX와 MATCH로 구하시오. 범위는 절대 참조하시오.","=INDEX($E$2:$E$6,MATCH(A2,$A$2:$A$6,0))","MATCH가 행의 상대 위치를 찾고 INDEX가 그 위치의 값을 가져온다.","INDEX(결과범위,MATCH(찾을값,검색범위,0))"],["e15","엑셀","응용","IFERROR","G2에 E2를 F2로 나눈 값을 구하고 오류 발생 시 0을 표시하시오.","=IFERROR(E2/F2,0)","0으로 나누는 오류 등을 IFERROR로 처리할 수 있다.","IFERROR(계산식,오류일때값)"],["e16","엑셀","심화","SUMPRODUCT","G2에 영업 부서이면서 점수가 80 이상인 사람들의 판매액 합계를 SUMPRODUCT로 구하시오.","=SUMPRODUCT((C2:C6=\"영업\")*(D2:D6>=80)*E2:E6)","조건 배열을 곱하면 참은 1, 거짓은 0으로 계산된다.","SUMPRODUCT((조건1)*(조건2)*합계범위)"],["e17","엑셀","심화","배열 수식","G2에 IF와 MAX를 이용하여 영업 부서의 최고 점수를 구하는 배열 수식을 작성하시오.","=MAX(IF(C2:C6=\"영업\",D2:D6))","조건에 맞는 점수 중 최댓값을 구한다. 배열 수식 입력 방식은 실제 Excel에서 연습한다.","MAX(IF(조건,값범위))"],["e18","엑셀","응용","조건부 서식","A2:F6에 적용하는 조건부 서식에서 점수가 80 이상인 행 전체를 강조하는 수식을 작성하시오.","=$D2>=80","열 D만 고정하고 행은 상대 참조해야 각 행의 점수를 검사한다.","=$열행>=기준"],["e19","엑셀","기초","TEXT","G2에 D2 점수를 세 자리(예: 085) 문자열로 표시하시오.","=TEXT(D2,\"000\")","TEXT의 표시 형식 000은 부족한 자리를 0으로 채운다.","TEXT(값,표시형식)"],["e20","엑셀","응용","LARGE","G2에 점수 중 두 번째로 큰 값을 구하시오.","=LARGE(D2:D6,2)","LARGE는 k번째 큰 수를 반환한다.","LARGE(범위,k)"],["a01","액세스","기초","SELECT","직원 테이블에서 이름과 부서 필드만 조회하는 SQL을 작성하시오.","SELECT 이름, 부서 FROM 직원;","SELECT 뒤에 필드, FROM 뒤에 테이블을 적는다.","SELECT 필드 FROM 테이블;"],["a02","액세스","기초","WHERE","직원 테이블의 모든 필드를 조회하되 점수 80 이상인 레코드만 표시하시오.","SELECT * FROM 직원 WHERE 점수 >= 80;","WHERE로 레코드 조건을 지정한다.","SELECT * FROM 테이블 WHERE 조건;"],["a03","액세스","응용","ORDER BY","직원 테이블의 모든 필드를 점수 내림차순으로 조회하시오.","SELECT * FROM 직원 ORDER BY 점수 DESC;","DESC는 내림차순이고 ASC는 오름차순이다.","ORDER BY 필드 DESC"],["a04","액세스","응용","GROUP BY","직원 테이블에서 부서별 판매액 합계를 조회하시오. 합계 필드 별칭은 총판매액으로 지정하시오.","SELECT 부서, SUM(판매액) AS 총판매액 FROM 직원 GROUP BY 부서;","집계하지 않는 부서는 GROUP BY에 포함해야 한다.","SELECT 필드,SUM(값) AS 별칭 FROM 테이블 GROUP BY 필드;"],["a05","액세스","심화","HAVING","직원 테이블에서 부서별 평균 점수를 조회하되 평균이 80 이상인 부서만 표시하시오. 평균의 별칭은 평균점수로 지정하시오.","SELECT 부서, AVG(점수) AS 평균점수 FROM 직원 GROUP BY 부서 HAVING AVG(점수)>=80;","HAVING은 그룹화 이후의 집계 조건이다.","GROUP BY 필드 HAVING AVG(값)>=기준"],["a06","액세스","기초","조건식","쿼리 디자인에서 점수 필드의 조건으로 70 이상 90 이하를 지정하시오. Between 연산자를 사용하시오.","Between 70 And 90","Between은 양 끝 값을 포함한다.","Between 시작값 And 끝값"],["a07","액세스","응용","IIf","쿼리 계산 필드에서 점수 80 이상이면 합격, 아니면 불합격인 결과 필드를 작성하시오.","결과: IIf([점수]>=80,\"합격\",\"불합격\")","Access 계산 필드는 별칭: 식 형태이며 조건 함수는 IIf이다.","별칭: IIf(조건,참,거짓)"],["a08","액세스","응용","Like","기본 Access ANSI-89 쿼리에서 이름 필드의 조건으로 김으로 시작하는 값을 지정하시오.","Like \"김*\"","Access 기본 ANSI-89에서 *는 임의의 문자열을 뜻한다.","Like \"문자*\""],["v01","VBA","기초","Range","활성 시트의 G2 셀에 합격이라는 문자열을 입력하는 VBA 한 줄을 작성하시오.","Range(\"G2\").Value = \"합격\"","Range로 셀을 지정하고 Value 속성으로 값을 변경한다.","Range(\"셀\").Value = 값"],["v02","VBA","기초","Cells","활성 시트의 2행 4열 셀에 숫자 90을 입력하는 VBA 한 줄을 작성하시오.","Cells(2,4).Value = 90","Cells의 인수는 행 번호, 열 번호 순서다.","Cells(행,열).Value = 값"],["v03","VBA","응용","If","D2 점수가 80 이상일 경우 G2에 합격을 표시하는 한 줄 If 문을 작성하시오.","If Range(\"D2\").Value >= 80 Then Range(\"G2\").Value = \"합격\"","한 줄 If 문은 Then 뒤에 실행문을 적는다.","If 조건 Then 실행문"],["v04","VBA","응용","MsgBox","완료라는 메시지를 표시하는 VBA 한 줄을 작성하시오.","MsgBox \"완료\"","MsgBox로 메시지 상자를 표시한다.","MsgBox \"문자열\""],["v05","VBA","응용","Format","변수 result에 변수 score를 세 자리 문자열로 변환해 대입하시오.","result = Format(score,\"000\")","Format은 지정된 형식의 문자열을 만든다.","변수 = Format(값,\"형식\")"],["p01","작업순서","기초","피벗 테이블","피벗 테이블로 부서별 판매액 합계를 만들 때 부서를 놓는 영역은? (행 / 열 / 값 / 필터 중 하나)","행","부서를 행으로 두고 판매액을 값 영역에서 합계로 설정한다.","그룹의 항목을 세로로 나열하는 영역"],["p02","작업순서","기초","절대 참조","수식을 복사할 때 행과 열이 모두 고정되는 셀 주소를 작성하시오. 대상 셀은 D2이다.","$D$2","$를 열 문자와 행 번호 앞에 붙이면 둘 다 고정된다.","$열$행"],["p03","작업순서","기초","고급 필터","고급 필터의 조건 범위에서 같은 행에 여러 조건을 적으면 논리적으로 AND와 OR 중 무엇인가?","AND","같은 행은 AND, 다른 행은 OR로 해석된다.","모든 조건을 만족"],["p04","작업순서","기초","Access 폼","폼에 연결할 테이블이나 쿼리를 지정하는 폼의 속성 이름은?","레코드 원본","레코드 원본은 폼 전체의 데이터 출처다. 컨트롤 원본은 개별 컨트롤에 쓰인다.","폼의 데이터 출처"],["p05","작업순서","응용","Access 보고서","보고서에서 부서별 소계를 표시할 때 부서 그룹의 머리글과 바닥글 중 어디에 합계 컨트롤을 배치하는 것이 일반적인가?","바닥글","그룹 바닥글은 해당 그룹의 마지막에 소계를 표시하기에 적합하다.","그룹의 마지막 부분"]];
+const $=id=>document.getElementById(id);
+const key="study_computer_practice_v1";
+let state={records:{},checks:{}};
+try{const s=JSON.parse(localStorage.getItem(key)||"null");if(s&&s.records&&s.checks)state=s;}catch(e){}
+let index=0, list=[], drafts={};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch(e){$("csFeedback").hidden=false;$("csFeedback").textContent="저장 공간을 사용할 수 없어 이번 세션에서만 기록됩니다."; }};
+const checklist=["엑셀 조건부 서식 · 고급 필터","피벗 테이블 · 차트 · 분석 작업","매크로 기록 및 VBA 편집","액세스 테이블 · 관계 · 쿼리 디자인","액세스 폼 · 보고서 및 이벤트","실제 제한 시간 모의고사 (엑셀 / 액세스)"];
+function normal(s,cat){
+  let v=String(s).trim().replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+  if(cat==="엑셀") v=v.replace(/^\{(=.*)\}$/,"$1").replace(/^\s*=/,"");
+  if(cat==="액세스")v=v.replace(/;\s*$/,"").replace(/\[([^\]]+)\]/g,"$1");
+  if(cat==="작업순서")v=v.replace(/[.。]$/,"");
+  // Keep spaces and case inside quoted text, normalize outside quoted text.
+  return v.split(/("(?:[^"]|"")*"|'(?:[^']|'')*')/g).map((p,i)=>i%2?p:p.replace(/\s+/g,"").toUpperCase()).join("");
+}
+function accepted(q,ans){
+ const extras={
+ e13:['=VLOOKUP(A2,$A$2:$E$6,5,0)'],
+ e12:['=RANK.EQ(D2,$D$2:$D$6)','=RANK(D2,$D$2:$D$6,0)'],
+ e09:['=IF(AND(E2>=3000,D2>=80),"우수","일반")'],
+ e10:['=COUNTIFS(D2:D6,">=80",C2:C6,"영업")'],
+ e11:['=SUMIFS(E2:E6,D2:D6,">=80",C2:C6,"영업")'],
+ e16:['=SUMPRODUCT((D2:D6>=80)*(C2:C6="영업")*E2:E6)','=SUMPRODUCT((C2:C6="영업")*(D2:D6>=80),E2:E6)'],
+ v01:['Range("G2")="합격"','Cells(2,7).Value="합격"'],
+ v02:['Cells(2,4)=90','Range("D2").Value=90'],
+ v04:['MsgBox("완료")','Call MsgBox("완료")'],
+ p04:['레코드원본','Record Source','RecordSource'],
+ p05:['그룹 바닥글','그룹바닥글']
+ };
+ return [q[5],...(extras[q[0]]||[])].some(a=>normal(a,q[1])===normal(ans,q[1]));
+}
+function stats(){
+ const records=bank.map(q=>state.records[q[0]]||{});
+ const done=records.filter(r=>r.correct).length;
+ $("csSolved").textContent=done;$("csTotal").textContent=bank.length;
+ $("csWrong").textContent=records.filter(r=>r.wrong).length;
+ const pct=Math.round(done/bank.length*100);
+ $("csBar").style.width=pct+"%";$("csBar").parentElement.setAttribute("aria-valuenow",pct);
+ const review=$("csReview");review.replaceChildren();
+ bank.filter(q=>state.records[q[0]]?.wrong).forEach(q=>{
+  const b=document.createElement("button");b.type="button";b.className="btn btn-ghost btn-sm";
+  b.textContent=q[1]+" · "+q[3]+" — "+(state.records[q[0]].lastWrong||"복습 필요");
+  b.addEventListener("click",()=>{$("csCategory").value="전체";$("csLevel").value="전체";$("csMode").value="all";filter(q[0]);$("csPractice").scrollIntoView({block:"start",behavior:"smooth"});});review.append(b);
+ });
+ if(!review.children.length){const p=document.createElement("p");p.className="cs-muted";p.textContent="복습할 오답이 없습니다.";review.append(p);}
+}
+function filter(target){
+ const cat=$("csCategory").value,level=$("csLevel").value,mode=$("csMode").value;
+ list=bank.filter(q=>(cat==="전체"||q[1]===cat)&&(level==="전체"||q[2]===level)&&(mode==="all"||(mode==="new"?!state.records[q[0]]?.correct:state.records[q[0]]?.wrong)));
+ const found=list.findIndex(q=>q[0]===target);index=found<0?0:found;
+ const jump=$("csJump");jump.replaceChildren();
+ list.forEach((q,i)=>{const opt=document.createElement("option");opt.value=String(i);opt.textContent=(i+1)+". "+q[3];jump.append(opt);});
+ jump.disabled=!list.length;render();
+}
+function feedback(msg,kind=""){const el=$("csFeedback");el.textContent=msg;el.dataset.state=kind;el.hidden=false;}
+function render(){
+ const q=list[index];$("csPractice").hidden=!q;$("csEmpty").hidden=!!q;
+ if(!q)return;
+ $("csJump").value=String(index);$("csPosition").textContent=(index+1)+" / "+list.length+"문제";
+ $("csTopic").textContent=q[1]+" · "+q[2]+" · "+q[3]+(state.records[q[0]]?.correct?" · 완료":"");
+ $("csQuestion").textContent=q[4];$("csSheet").hidden=q[1]!=="엑셀"&&q[1]!=="액세스"&&q[1]!=="VBA";
+ $("csSheetLabel").textContent=q[1]==="액세스"?"직원 테이블 (열 이름이 필드명)": "연습 데이터 (정답 셀은 문제에서 지정)";
+ $("csAnswer").value=drafts[q[0]]||"";$("csFeedback").hidden=true;
+ $("csPrev").disabled=index===0;$("csNext").disabled=index===list.length-1&&$("csMode").value==="all";
+ $("csRandom").disabled=list.length<2;
+}
+function move(n){
+ const prev=list[index];if(prev)drafts[prev[0]]=$("csAnswer").value;
+ if($("csMode").value!=="all"){
+  const old=list.slice();const target=old[Math.max(0,Math.min(index+n,old.length-1))]?.[0];
+  filter(target);return;
+ }
+ index=Math.max(0,Math.min(list.length-1,index+n));render();
+}
+$("csCheck").addEventListener("click",()=>{
+ const q=list[index];if(!q)return;const ans=$("csAnswer").value.trim();
+ if(!ans){feedback("먼저 답안을 입력하세요.");return;}
+ drafts[q[0]]=ans;const rec=state.records[q[0]]||{attempts:0,correct:false,wrong:false};
+ rec.attempts++;const ok=accepted(q,ans);
+ if(ok){rec.correct=true;rec.wrong=false;feedback("정답입니다!\n"+q[6],"correct");}
+ else{rec.wrong=true;rec.correct=false;rec.lastWrong=ans.slice(0,250);feedback("기준 답안과 일치하지 않습니다. 힌트로 다시 시도하거나 해설을 확인하세요. 다른 유효한 수식일 수도 있습니다.","wrong");}
+ state.records[q[0]]=rec;save();stats();
+});
+$("csHint").addEventListener("click",()=>{const q=list[index];if(q)feedback("힌트: "+q[7]);});
+$("csReveal").addEventListener("click",()=>{const q=list[index];if(q)feedback("기준 답안\n"+q[5]+"\n\n해설\n"+q[6]);});
+$("csPrev").addEventListener("click",()=>move(-1));$("csNext").addEventListener("click",()=>move(1));
+$("csRandom").addEventListener("click",()=>{if(list.length>1){drafts[list[index][0]]=$("csAnswer").value;index=(index+1+Math.floor(Math.random()*(list.length-1)))%list.length;render();}});
+["csCategory","csLevel","csMode"].forEach(id=>$(id).addEventListener("change",()=>{if(list[index])drafts[list[index][0]]=$("csAnswer").value;filter();}));
+$("csJump").addEventListener("change",()=>{if(list[index])drafts[list[index][0]]=$("csAnswer").value;index=Number($("csJump").value);render();});
+$("csAnswer").addEventListener("input",()=>{if(list[index])drafts[list[index][0]]=$("csAnswer").value;$("csFeedback").hidden=true;});
+["=","(",")",",","$",":",'"',">=","<=","*","[","]",";"].forEach(k=>{
+ const b=document.createElement("button");b.type="button";b.textContent=k;
+ b.addEventListener("click",()=>{const a=$("csAnswer");const pos=a.selectionStart??a.value.length;a.setRangeText(k,pos,a.selectionEnd??pos,"end");a.focus();if(list[index])drafts[list[index][0]]=a.value;$("csFeedback").hidden=true;});
+ $("csKeys").append(b);
+});
+$("csReviewMode").addEventListener("click",()=>{$("csCategory").value="전체";$("csLevel").value="전체";$("csMode").value="wrong";filter();});
+function drawChecklist(){
+ const host=$("csChecklist");host.replaceChildren();
+ checklist.forEach((label,i)=>{
+ const l=document.createElement("label");l.style.cssText="display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.5";
+ const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!state.checks[i];cb.addEventListener("change",()=>{state.checks[i]=cb.checked;save();});
+ l.append(cb,document.createTextNode(label));host.append(l);
+ });
+}
+$("csReset").addEventListener("click",()=>{if(!confirm("컴활 연습 기록과 체크리스트만 초기화할까요? 기존 스터디 기록은 유지됩니다."))return;state={records:{},checks:{}};drafts={};save();stats();drawChecklist();filter();});
+stats();drawChecklist();filter();
 })();
 </script>
 </body>
