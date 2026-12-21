@@ -926,6 +926,14 @@
 #panel-csintro .ci-sheet th,#panel-csintro .ci-sheet td{border:1px solid var(--border);padding:9px}
 #panel-csintro .ci-sheet th{background:var(--accent-soft);color:var(--accent)}
 #panel-csintro a{color:var(--accent);overflow-wrap:anywhere}
+.tabbar{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:480px){.tabbar{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:4px}}
+#panel-exampdf .pdf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:12px}
+#panel-exampdf .pdf-card{margin:0;min-width:0}
+#panel-exampdf .pdf-note{font-size:13px;color:var(--text-sub);line-height:1.7;margin:8px 0}
+#panel-exampdf .pdf-links{display:grid;gap:8px;margin-top:12px}
+#panel-exampdf .pdf-link{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);text-decoration:none;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#panel-exampdf .pdf-link:hover,#panel-exampdf .pdf-link:focus-visible{border-color:var(--accent);color:var(--accent)}
 </style>
 </head>
 <body>
@@ -948,6 +956,7 @@
     <button class="tab-btn" data-tab="records" type="button"><span class="ico">📚</span>기록</button>
     <button class="tab-btn" data-tab="computer" type="button"><span class="ico">▦</span>컴활</button>
     <button class="tab-btn" data-tab="csintro" type="button"><span class="ico">◇</span>컴활입문</button>
+    <button class="tab-btn" data-tab="exampdf" type="button"><span class="ico">▤</span>기출PDF</button>
   </nav>
 
   <!-- 1. TODAY PANEL -->
@@ -1196,6 +1205,18 @@
   <div class="card"><h2 class="card-title">입문 다음 단계</h2><p class="ci-muted">입문 과정 후 기존 컴활 탭의 수식·SQL·VBA 연습 문제를 풀고, 실제 Excel과 Access에서 작업을 연습하세요. 스마트폰 학습은 실제 프로그램 실습을 대체하지 않습니다.</p><button class="btn btn-primary" type="button" id="ciGoPractice">컴활 실전 연습 탭 열기</button></div>
   <div class="card"><h2 class="card-title">공식 참고 자료</h2><p class="ci-muted">문제와 설명은 자체 제작했습니다. 공식 출제기준과 프로그램 버전은 응시 전에 확인하세요.</p><p><a href="https://license.korcham.net/co/examguide.do?cd=0103&amp;mm=203" target="_blank" rel="noopener noreferrer">대한상공회의소 컴활 시험 안내</a></p><p><a href="https://support.microsoft.com/ko-kr/excel/basic-tasks-in-excel" target="_blank" rel="noopener noreferrer">Microsoft Excel 기본 작업</a></p><p><a href="https://support.microsoft.com/ko-kr/excel/get-started/overview-of-formulas-in-excel" target="_blank" rel="noopener noreferrer">Microsoft Excel 수식 개요</a></p><p class="ci-muted">학습 기록은 현재 브라우저에만 별도 저장됩니다. 기존 스터디 백업에는 포함되지 않습니다. 직접 입력 채점은 기준 답안을 비교하는 방식이라 동등한 다른 답안은 정답으로 인식되지 않을 수 있습니다.</p><button class="btn btn-ghost btn-sm" type="button" id="ciReset">입문 기록 초기화</button></div>
  </div>
+</section>
+<section class="panel" id="panel-exampdf">
+  <div class="card"><h2 class="card-title">자격증 기출 자료실</h2><p class="pdf-note">자격증 8종 · 필기·실기 자료 21개 링크. PDF는 원본 제공처에서 내려받아 오프라인으로 공부하세요. 바로 열기 표시가 없는 버튼은 첨부파일이 있는 원본 게시물로 이동합니다.</p><p class="pdf-note">컴활 상시시험은 공식 기출이 비공개이므로 민간 복원 자료와 공식 예제를 구별했습니다. 오래된 기사 자료는 현행 출제기준과 다를 수 있습니다. 민간 자료실에서 미래 날짜로 표시된 게시물은 실제 기출로 간주하지 마세요. 기사 응시자격은 큐넷에서 별도 확인하세요.</p></div>
+  <div class="pdf-grid"><div class="card pdf-card"><h3 class="card-title">컴활 1급 필기</h3><p class="pdf-note">현재 준비 중 · 민간 복원 / 과거 공개 문제</p><div class="pdf-links"><a class="pdf-link" href="https://sinagong.co.kr/pds/003001001/past-exams" target="_blank" rel="noopener noreferrer">2026·2025년 상시 복원 PDF 자료실 <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://img.comcbt.com/xe/download/1f9b5fac03cb60e9679abc947d5361df/6705984/%EC%BB%B4%ED%93%A8%ED%84%B0%ED%99%9C%EC%9A%A9%EB%8A%A5%EB%A0%A51%EA%B8%8920200704%28%ED%95%99%EC%83%9D%EC%9A%A9%29.pdf" target="_blank" rel="noopener noreferrer">2020년 2회 학생용 PDF 바로 열기 <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.comcbt.com/xe/c1/4400689" target="_blank" rel="noopener noreferrer">2020년 2회 해설집·교사용 PDF 다운로드 페이지 <span aria-hidden="true">↗</span></a></div></div>
+<div class="card pdf-card"><h3 class="card-title">컴활 1급 실기</h3><p class="pdf-note">대한상공회의소 공식 예제 · ZIP (PDF 단독 아님)</p><div class="pdf-links"><a class="pdf-link" href="https://license.korcham.net/co/examguide02Sub.do?cd=&amp;mm=21&amp;num=2941771" target="_blank" rel="noopener noreferrer">2024~2026 공식 예제 파일 <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://license.korcham.net/co/examguide02Sub.do?cd=0103&amp;mm=203&amp;num=2941381" target="_blank" rel="noopener noreferrer">2021 실기 연습 예제 파일 <span aria-hidden="true">↗</span></a></div></div>
+<div class="card pdf-card"><h3 class="card-title">한국사능력검정시험</h3><p class="pdf-note">국사편찬위원회 공식 문제지·정답표</p><div class="pdf-links"><a class="pdf-link" href="https://www.historyexam.go.kr/pst/view.do?bbs=dat&amp;pst_sno=1000030131" target="_blank" rel="noopener noreferrer">79회 심화 (1~3급) PDF <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.historyexam.go.kr/pst/view.do?bbs=dat&amp;pst_sno=1000030130" target="_blank" rel="noopener noreferrer">79회 기본 (4~6급) PDF <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.historyexam.go.kr/pst/list.do?bbs=dat" target="_blank" rel="noopener noreferrer">회차별 공식 자료실 <span aria-hidden="true">↗</span></a></div></div>
+<div class="card pdf-card"><h3 class="card-title">한국실용글쓰기</h3><p class="pdf-note">한국작문학회 검정 사이트 · 기출·예시 혼합 2회분</p><div class="pdf-links"><a class="pdf-link" href="https://www.klata.or.kr/board/view?board_article_id=9991" target="_blank" rel="noopener noreferrer">공식 자료 다운로드 (압축 파일) <span aria-hidden="true">↗</span></a></div></div>
+<div class="card pdf-card"><h3 class="card-title">일반기계기사</h3><p class="pdf-note">기계 직렬 · 과거 필기 자료</p><div class="pdf-links"><a class="pdf-link" href="https://www.comcbt.com/xe/ny/5770361" target="_blank" rel="noopener noreferrer">2022년 1회 학생용·교사용 PDF <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.comcbt.com/xe/ny" target="_blank" rel="noopener noreferrer">회차별 자료실 <span aria-hidden="true">↗</span></a></div></div>
+<div class="card pdf-card"><h3 class="card-title">공조냉동기계기사</h3><p class="pdf-note">기계 직렬 · 과거 필기 자료</p><div class="pdf-links"><a class="pdf-link" href="https://www.comcbt.com/xe/cer/5705512" target="_blank" rel="noopener noreferrer">2022년 1회 PDF <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.comcbt.com/xe/cer/5850130" target="_blank" rel="noopener noreferrer">2022년 2회 PDF <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.comcbt.com/xe/cer" target="_blank" rel="noopener noreferrer">회차별 자료실 <span aria-hidden="true">↗</span></a></div></div>
+<div class="card pdf-card"><h3 class="card-title">에너지관리기사</h3><p class="pdf-note">기계·에너지 분야 · 과거 필기 자료</p><div class="pdf-links"><a class="pdf-link" href="https://www.comcbt.com/xe/dd/5696834" target="_blank" rel="noopener noreferrer">2022년 1회 PDF <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.comcbt.com/xe/dd/5848427" target="_blank" rel="noopener noreferrer">2022년 2회 PDF <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://img.comcbt.com/xe/download/7d9649728dee95cc4b2ff317b1bab9d7/6900658/%EC%97%90%EB%84%88%EC%A7%80%EA%B4%80%EB%A6%AC%EA%B8%B0%EC%82%AC20220424%28%ED%95%99%EC%83%9D%EC%9A%A9%29.pdf" target="_blank" rel="noopener noreferrer">2022년 2회 학생용 PDF 바로 열기 <span aria-hidden="true">↗</span></a></div></div>
+<div class="card pdf-card"><h3 class="card-title">전기기사</h3><p class="pdf-note">전기 분야 · 과거 필기 자료</p><div class="pdf-links"><a class="pdf-link" href="https://www.comcbt.com/xe/kt/5737796" target="_blank" rel="noopener noreferrer">2022년 1회 PDF <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.comcbt.com/xe/kt/5854213" target="_blank" rel="noopener noreferrer">2022년 2회 PDF·해설집 <span aria-hidden="true">↗</span></a></div></div>
+<div class="card pdf-card"><h3 class="card-title">정보처리기사</h3><p class="pdf-note">ICT 분야 · 과거 필기 자료</p><div class="pdf-links"><a class="pdf-link" href="https://www.comcbt.com/xe/iz/5691901" target="_blank" rel="noopener noreferrer">2022년 1회 PDF·해설집 <span aria-hidden="true">↗</span></a><a class="pdf-link" href="https://www.comcbt.com/xe/iz/5851061" target="_blank" rel="noopener noreferrer">2022년 2회 PDF·해설집 <span aria-hidden="true">↗</span></a></div></div></div>
 </section>
 </div>
 
