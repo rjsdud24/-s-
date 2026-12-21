@@ -1,4 +1,11 @@
 {
   "enabled": false,
-  "firebaseConfig": null
+  "firebaseConfig": {
+    "apiKey": "AIzaSyBWixFeBwBYDf_T2ddBUSzI2HplgoVwth0",
+    "authDomain": "study-note-e40e8.firebaseapp.com",
+    "projectId": "study-note-e40e8",
+    "storageBucket": "study-note-e40e8.firebasestorage.app",
+    "messagingSenderId": "40115665523",
+    "appId": "1:40115665523:web:2980ec4317f7400a014806"
+  }
 }
