@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "건영의 스터디 노트",
+  "short_name": "스터디 노트",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#2E6F40",
+  "icons": [
+    {
+      "src": "./study-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
