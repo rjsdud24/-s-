@@ -1961,7 +1961,7 @@
   const copyTextCloseBtn = document.getElementById('copyTextCloseBtn');
 
   const BACKUP_PREFIXES = ['goal:', 'todo:', 'note:', 'pomo_log:', 'class:', 'week_day:'];
-  const BACKUP_EXACT = ['week_goal', 'pomo_settings'];
+  const BACKUP_EXACT = ['week_goal', 'pomo_settings', 'study_computer_practice_v1', 'study_computer_intro_v1', 'study-note-personal-title-v1'];
 
   let recordStatusTimer = null;
   let pendingImportData = null;
@@ -2276,13 +2276,14 @@
 
   importConfirmYes.addEventListener('click', () => {
     if (!pendingImportData) return;
+    if (timerId) { setRecordStatus('타이머를 정지한 뒤 가져오세요.', true); return; }
     const count = Object.keys(pendingImportData).length;
-    Object.keys(pendingImportData).forEach(k => localStorage.setItem(k, pendingImportData[k]));
+    try { Object.keys(pendingImportData).forEach(k => localStorage.setItem(k, pendingImportData[k])); }
+    catch(e) { setRecordStatus('저장 공간 부족 등으로 가져오기가 중단되었습니다. 일부 항목은 저장되었을 수 있습니다.', true); return; }
     pendingImportData = null;
     importConfirm.hidden = true;
-    renderDay();
-    renderRecords();
-    setRecordStatus(`백업을 가져왔어요 (${count}개 항목).`);
+    alert(`백업을 가져왔어요 (${count}개 항목). 전체 학습 기록을 반영하기 위해 새로고침합니다.`);
+    location.reload();
   });
   importConfirmNo.addEventListener('click', () => {
     pendingImportData = null;
@@ -2617,7 +2618,7 @@ function merge(base,l,r,choice=null){const result=Object.create(null),conflicts=
  }return {result,conflicts}}
 function cloud(snapshot){if(!snapshot.exists())return {};const d=snapshot.data();if(d.schema!==1||typeof d.snapshot!=="string"||size(d.snapshot)>MAX)throw new Error("클라우드 기록 버전 또는 크기 오류");return parse(d.snapshot)}
 function apply(obj,before){for(const k of Object.keys(before))if(!own(obj,k))localStorage.removeItem(k);for(const k of Object.keys(obj))if(value(before,k)!==obj[k])localStorage.setItem(k,obj[k])}
-function dl(){try{const data=canonical(local());const blob=new Blob([JSON.stringify({format:"study-sync-local-v1",exportedAt:new Date().toISOString(),data:JSON.parse(data)},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="study-note-full-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);msg("전체 기록 백업을 내보냈습니다. PDF는 별도 보관하세요.")}catch(e){fail(e)}}
+function dl(){try{const data=canonical(local());const blob=new Blob([JSON.stringify({app:"study-note",version:1,exportedAt:new Date().toISOString(),data:JSON.parse(data)},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="study-note-full-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);msg("전체 기록 백업을 내보냈습니다. PDF는 별도 보관하세요.")}catch(e){fail(e)}}
 backup.onclick=dl;
 connect.onclick=async()=>{
  if(busy)return;if(!navigator.onLine){msg("오프라인 · 기존 학습은 계속할 수 있습니다.");return}
