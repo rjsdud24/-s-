@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>건영의 스터디 노트</title>
+<title>나의 스터디 노트</title>
 <style>
   :root {
     color-scheme: light;
@@ -948,6 +948,7 @@
 #pdfOffline .offline-actions{display:flex;gap:6px;flex-wrap:wrap}
 #pdfOffline .offline-actions button{white-space:nowrap}
 #pdfOffline .offline-input{display:block;width:100%;max-width:100%;margin:8px 0;font-size:13px;color:var(--text)}
+.brand{min-width:0}.note-name-row{display:flex;align-items:center;gap:6px;min-width:0}.note-name-row h1{min-width:0;overflow-wrap:anywhere;white-space:normal}.note-name-edit{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);color:var(--text-sub);border-radius:8px;font:inherit;font-size:11px;padding:5px 7px;cursor:pointer}.note-name-edit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="theme-color" content="#2E6F40">
@@ -958,7 +959,7 @@
 <div class="app-shell">
   <header class="topbar">
     <div class="brand">
-      <h1>📒 건영의 스터디 노트</h1>
+      <div class="note-name-row"><h1>📒 <span id="personalNoteName">나의 스터디 노트</span></h1><button class="note-name-edit" id="personalNoteEdit" type="button" aria-label="스터디 노트 이름 수정">✎ 수정</button></div>
       <div class="date-sub" id="todayLabel"></div>
     </div>
     <button class="mini-pomo-pill" id="miniPomoBtn" type="button" title="뽀모도르 열기">
@@ -2283,7 +2284,7 @@
   function buildPlainText() {
     const dates = collectRecordDates();
     if (dates.length === 0) return '아직 스터디 노트에 기록이 없어요.';
-    const lines = [`📒 건영의 스터디 노트 기록 (${dates.length}일)`];
+    const lines = [`📒 ${document.getElementById('personalNoteName')?.textContent || '나의 스터디 노트'} 기록 (${dates.length}일)`];
     dates.forEach(date => {
       const rec = readDayRecord(date);
       lines.push('');
@@ -2562,6 +2563,15 @@ cert.addEventListener("change",years);year.addEventListener("change",render);dir
  async function refresh(message=""){try{const files=await tx("readonly",s=>s.getAll());list.replaceChildren();files.sort((a,b)=>b.added-a.added).forEach(file=>{const row=document.createElement("div"),name=document.createElement("div"),actions=document.createElement("div");row.className="offline-file";name.className="offline-name";actions.className="offline-actions";name.textContent=file.name+" · "+(file.blob.size/1048576).toFixed(2)+" MB";actions.append(button("열기",()=>view(file)),button("파일 저장",()=>download(file)),button("삭제",async()=>{if(!confirm(file.name+"을 보관함에서 삭제할까요?"))return;try{await tx("readwrite",s=>s.delete(file.id));await refresh()}catch(e){status.textContent="삭제 실패: "+(e.message||"저장소 오류")}}));row.append(name,actions);list.append(row)});status.textContent=(message?message+" · ":"")+"저장된 PDF "+files.length+"개"}catch(e){status.textContent="보관함을 열 수 없습니다. 브라우저 저장소 권한을 확인하세요.";input.disabled=true}}
  input.addEventListener("change",async()=>{const files=Array.from(input.files||[]);if(!files.length)return;input.disabled=true;let saved=0,errors=[];try{if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});for(const file of files){try{if(file.size>limit)throw new Error("50MB 초과");const header=new Uint8Array(await file.slice(0,5).arrayBuffer());if(String.fromCharCode(...header)!=="%PDF-")throw new Error("PDF 형식 아님");const blob=new Blob([file],{type:"application/pdf"});await tx("readwrite",s=>s.add({name:file.name,blob,added:Date.now()}));saved++}catch(e){errors.push(file.name+": "+(e.message||"저장 실패"))}}await refresh(saved+"개 저장"+(errors.length?" / "+errors.join("; "):""))}finally{input.value="";input.disabled=false}});
  refresh();
+})();
+</script>
+<script>
+(()=>{
+const key="study-note-personal-title-v1",fallback="나의 스터디 노트",name=document.getElementById("personalNoteName"),edit=document.getElementById("personalNoteEdit");
+function get(){try{return localStorage.getItem(key)||fallback}catch(e){return fallback}}
+function render(){const value=get();name.textContent=value;document.title=value}
+edit.addEventListener("click",()=>{const value=prompt("스터디 노트 이름을 입력하세요. (최대 40자, 비워 두면 기본 이름)",get());if(value===null)return;const next=Array.from(value.trim()).slice(0,40).join("");try{if(next)localStorage.setItem(key,next);else localStorage.removeItem(key);render()}catch(e){alert("이름을 저장하지 못했습니다. 브라우저 저장소 설정을 확인하세요.")}});
+addEventListener("storage",e=>{if(e.key===key||e.key===null)render()});render();
 })();
 </script>
 </body>
